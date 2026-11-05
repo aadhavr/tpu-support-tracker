@@ -66,7 +66,7 @@ def discover_releases(hf, cfg, releases, known, events, today, log):
             wb = weight_bytes(info)
             if wb < min_bytes:
                 continue
-            archs = hf.config_architectures(repo)
+            archs, model_type = hf.config_arch_and_type(repo)
             if not archs:
                 log(f"[releases] {repo}: skipped (no config.json architectures)")
                 continue
@@ -76,7 +76,7 @@ def discover_releases(hf, cfg, releases, known, events, today, log):
                 continue
             new_arch = archs[0] not in known
             r = dict(release_id=_next_release_id(releases + added), model=repo.split("/")[1], lab=cfg["lab_names"].get(org, org),
-                     hf_repo=repo, architecture=archs[0], new_arch=new_arch, t0_utc=t0,
+                     hf_repo=repo, architecture=archs[0], model_type=model_type, new_arch=new_arch, t0_utc=t0,
                      t0_note="max(HF repo creation, first weight-file commit)", hf_created=iso(parse_ts(created)),
                      first_weight_commit=wc, first_seen_by_tracker=today, weight_gb=round(wb / 1e9, 1), source="tracker")
             added.append(r)
@@ -113,27 +113,80 @@ def open_targets(releases, events):
     return out
 
 
-def text_matches(release, message, patches):
-    """Match the architectures class name (exact) or the HF repo name (case-insensitive) in message or diff lines."""
+# Variant / size words that end a release "family" name (P-B2). Sizes like 235B, 2.4T, A22B, 120b and
+# 4-digit dates (2512) also end it.
+_VARIANT = {"instruct", "base", "thinking", "chat", "it", "pro", "flash", "air", "lite", "mini", "fp8", "bf16", "hf", "preview"}
+_SIZE = re.compile(r"^a?\d+(\.\d+)?[bmt]$|^\d{4}$", re.I)
+
+
+def family_name(hf_repo):
+    """HF repo name with the size/variant suffix removed, e.g. Qwen3.5-397B-A17B -> Qwen3.5, gpt-oss-120b -> gpt-oss."""
+    parts = hf_repo.split("/")[-1].split("-")
+    keep = []
+    for i, t in enumerate(parts):
+        if i > 0 and (_SIZE.match(t) or t.lower() in _VARIANT):
+            break
+        keep.append(t)
+    return "-".join(keep)
+
+
+def _token_regex(name):
+    """Whole-token, case-insensitive pattern for a name; '-', '_' or space between parts; '.' may be '.', '_' or absent.
+
+    Not followed by a further version digit (so 'DeepSeek-V4' does not match 'DeepSeek-V4.1')."""
+    parts = [re.escape(p).replace(r"\.", "[._]?") for p in re.split(r"[-_ ]+", name) if p]
+    body = r"[-_ ]?".join(parts)
+    return re.compile(r"(?<![a-z0-9])" + body + r"(?![a-z0-9]|[._]\d)", re.I)
+
+
+def text_matches(release, message, patches, rule=None):
+    """Part (b) of the rule. Base rule: the architectures class name (exact) or the HF repo name (case-insensitive)
+    appears in the commit message or diff lines. P-B1 adds config.json model_type (whole token); P-B2 adds the
+    release family name (whole token)."""
+    rule = rule or {}
     cls = release["architecture"]
-    name = release["hf_repo"].split("/")[1].lower()
+    name = release["hf_repo"].split("/")[1]
     hay = [message or ""] + [p or "" for p in patches]
     for h in hay:
         if cls and cls in h:
             return cls
-        if name and name in h.lower():
-            return release["hf_repo"].split("/")[1]
+        if name and name.lower() in h.lower():
+            return name
+    if rule.get("model_type") and release.get("model_type"):
+        rx = _token_regex(release["model_type"])
+        if any(rx.search(h) for h in hay):
+            return "model_type:" + release["model_type"]
+    if rule.get("family_name"):
+        fam = family_name(release["hf_repo"])
+        rx = _token_regex(fam)
+        if any(rx.search(h) for h in hay):
+            return "family:" + fam
     return None
 
 
-def first_tag_containing(gh, repo, sha, max_tags=30):
-    """Best effort: earliest-dated tag (among the newest max_tags) whose history contains sha."""
+_TITLE_TAG = {"TPU": re.compile(r"(?<![a-z0-9])(tpu|jax)(?![a-z0-9])", re.I),
+              "Ascend": re.compile(r"(?<![a-z0-9])(npu|ascend)(?![a-z0-9])", re.I)}
+
+
+def platform_matches(platform, paths, title, repo_cfg, rule=None):
+    """Part (a) of the rule. Base: a changed path has a whole platform token (CUDA: a file under the model dirs).
+    P-B3 (shared repos only): a whole-token platform tag in the PR/commit title also counts (mirrors the frozen P2 rule)."""
+    rule = rule or {}
+    if any(path_matches_platform(x, platform, repo_cfg.get("cuda_model_dirs", ())) for x in paths):
+        return "path"
+    if rule.get("title_tags") and repo_cfg.get("shared") and platform in _TITLE_TAG and _TITLE_TAG[platform].search(title or ""):
+        return "title"
+    return None
+
+
+def first_tag_containing(gh, repo, sha, max_tags=100):
+    """Earliest-dated tag (among up to max_tags) whose history contains sha (dating rule for release branches)."""
     best = None
     try:
         tags = gh.get(f"/repos/{repo}/tags", dict(per_page=max_tags))
     except Exception:  # noqa: BLE001
         return None
-    for t in tags:
+    for t in tags[:max_tags]:
         try:
             cmp = gh.get(f"/repos/{repo}/compare/{t['commit']['sha']}...{sha}")
         except Exception:  # noqa: BLE001
@@ -146,7 +199,30 @@ def first_tag_containing(gh, repo, sha, max_tags=30):
     return best
 
 
+def _list_commits(gh, repo, rc, branch, plats, since, cfg):
+    """Commits to inspect: default branch, plus release branches when P-B4 is on. Returns [(sha, on_default_branch)]."""
+    if plats == ["CUDA"]:
+        shas = []
+        for d in rc.get("cuda_model_dirs", []):
+            shas += [c["sha"] for c in gh.get_paged(f"/repos/{repo}/commits", dict(sha=branch, since=since, path=d), max_pages=5)]
+    else:
+        shas = [c["sha"] for c in gh.get_paged(f"/repos/{repo}/commits", dict(sha=branch, since=since),
+                                                max_pages=cfg["max_commit_pages"])]
+    out = [(s, True) for s in dict.fromkeys(shas)]
+    prefix = (cfg.get("rule") or {}).get("release_branches", {}).get(repo)
+    if prefix:
+        main = set(shas)
+        brs = [b["name"] for b in gh.get_paged(f"/repos/{repo}/branches", {}, max_pages=5) if b["name"].startswith(prefix)]
+        for b in brs:
+            for c in gh.get_paged(f"/repos/{repo}/commits", dict(sha=b, since=since), max_pages=cfg["max_commit_pages"]):
+                if c["sha"] not in main:
+                    main.add(c["sha"])
+                    out.append((c["sha"], False))
+    return out
+
+
 def scan_candidates(gh, cfg, releases, events, since, log):
+    rule = cfg.get("rule") or {}
     targets = open_targets(releases, events)
     if not targets:
         log("[candidates] no open new-architecture targets")
@@ -159,20 +235,13 @@ def scan_candidates(gh, cfg, releases, events, since, log):
         if not plats:
             continue
         try:
-            meta = gh.get(f"/repos/{repo}")
-            branch = meta["default_branch"]
-            if "CUDA" in plats and plats == ["CUDA"]:
-                commits = []
-                for d in rc.get("cuda_model_dirs", []):
-                    commits += gh.get_paged(f"/repos/{repo}/commits", dict(sha=branch, since=since, path=d), max_pages=5)
-            else:
-                commits = gh.get_paged(f"/repos/{repo}/commits", dict(sha=branch, since=since), max_pages=cfg["max_commit_pages"])
+            branch = gh.get(f"/repos/{repo}")["default_branch"]
+            commits = _list_commits(gh, repo, rc, branch, plats, since, cfg)
         except Exception as e:  # noqa: BLE001
             log(f"[candidates] {repo}: listing failed ({e})")
             continue
-        uniq = {c["sha"]: c for c in commits}
-        log(f"[candidates] {repo}: {len(uniq)} commits since {since} (platforms {plats})")
-        for sha in list(uniq)[: cfg["max_commit_details_per_repo"]]:
+        log(f"[candidates] {repo}: {len(commits)} commits since {since} (platforms {plats})")
+        for sha, on_main in commits[: cfg["max_commit_details_per_repo"]]:
             try:
                 d = gh.get(f"/repos/{repo}/commits/{sha}")
             except Exception as e:  # noqa: BLE001
@@ -182,18 +251,19 @@ def scan_candidates(gh, cfg, releases, events, since, log):
             paths = [f["filename"] for f in files]
             patches = [f.get("patch", "") for f in files]
             msg = d["commit"]["message"]
+            title = msg.splitlines()[0] if msg else ""
             for r, p in targets:
                 if p not in plats:
                     continue
-                if not any(path_matches_platform(x, p, rc.get("cuda_model_dirs", ())) for x in paths):
+                how = platform_matches(p, paths, title, rc, rule)
+                if not how:
                     continue
-                hit = text_matches(r, msg, patches)
+                hit = text_matches(r, msg, patches, rule)
                 if not hit:
                     continue
                 pr = None
                 try:
-                    prs = gh.get(f"/repos/{repo}/commits/{sha}/pulls")
-                    prs = [x for x in prs if x.get("merged_at")]
+                    prs = [x for x in gh.get(f"/repos/{repo}/commits/{sha}/pulls") if x.get("merged_at")]
                     pr = prs[0] if prs else None
                 except Exception:  # noqa: BLE001
                     pass
@@ -201,20 +271,27 @@ def scan_candidates(gh, cfg, releases, events, since, log):
                 if key in seen:
                     continue
                 seen.add(key)
-                main_merge = pr["merged_at"] if pr and pr["base"]["ref"] == branch else (
-                    d["commit"]["committer"]["date"] if not pr else None)
-                tag_at = None if main_merge else first_tag_containing(gh, repo, sha)
+                if on_main:
+                    main_merge = pr["merged_at"] if pr and pr["base"]["ref"] == branch else d["commit"]["committer"]["date"]
+                    tag_at = None
+                else:  # P-B4: release-branch commit, dated by the first tag containing it
+                    main_merge = None
+                    tag_at = first_tag_containing(gh, repo, sha, cfg.get("max_tags", 100))
                 ev_at, basis = support_date(main_merge, tag_at)
+                if ev_at is None:
+                    basis = "release branch, not yet tagged (provisional: commit date)"
+                    ev_at = parse_ts(d["commit"]["committer"]["date"])
                 cand = dict(repo=repo, pr=pr["number"] if pr else None,
                             url=pr["html_url"] if pr else f"https://github.com/{repo}/commit/{sha}", sha=sha,
-                            merged_at=iso(ev_at), dating_basis=basis, files_changed=len(paths),
+                            merged_at=iso(ev_at), dating_basis=basis, on_default_branch=on_main, files_changed=len(paths),
                             files=[x for x in paths if path_matches_platform(x, p, rc.get("cuda_model_dirs", ()))][:30],
-                            matched=hit, issue=None, status="candidate", found=iso(now_utc()))
-                _ev(events, r["release_id"], p)["candidates"].append(cand)
-                if _ev(events, r["release_id"], p)["status"] == "none":
-                    _ev(events, r["release_id"], p)["status"] = "candidate"
+                            matched=hit, platform_match=how, issue=None, status="candidate", found=iso(now_utc()))
+                ev = _ev(events, r["release_id"], p)
+                ev["candidates"].append(cand)
+                if ev["status"] == "none":
+                    ev["status"] = "candidate"
                 found.append((r, p, cand))
-                log(f"[candidates] {r['model']} / {p}: {cand['url']} (matched {hit})")
+                log(f"[candidates] {r['model']} / {p}: {cand['url']} (matched {hit}; platform by {how})")
     return found
 
 

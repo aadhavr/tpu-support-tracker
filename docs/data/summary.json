@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "last_updated": "2026-11-05T19:04:28Z",
+ "last_updated": "2026-11-05T21:13:28Z",
  "basis": "verified events only; new-architecture releases",
  "scope": "Measures first platform-specific support; models may run earlier via shared model code (vllm-ascend, ROCm/HIP, vLLM torch_xla TPU), which this method cannot detect.",
  "n_new_arch_releases": 13,

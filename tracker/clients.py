@@ -49,6 +49,13 @@ class HF:
         except urllib.error.HTTPError:
             return []
 
+    def config_arch_and_type(self, repo):
+        try:
+            data, _ = _get_json(f"{self.BASE}/{repo}/raw/main/config.json")
+            return data.get("architectures") or [], data.get("model_type")
+        except urllib.error.HTTPError:
+            return [], None
+
     def commits(self, repo):
         data, _ = _get_json(f"{self.BASE}/api/models/{repo}/commits/main")
         return data

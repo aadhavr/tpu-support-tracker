@@ -1,0 +1,56 @@
+{
+ "window": "2025-04-01 to 2026-11-04",
+ "rule": {
+  "title_tags": true,
+  "release_branches": {
+   "vllm-project/vllm-ascend": "releases/"
+  }
+ },
+ "variant": "+B3+B4",
+ "in_sample": true,
+ "report": "tests/backtest_report_rules.md",
+ "platforms": {
+  "CUDA": {
+   "verified": 13,
+   "exact": 13,
+   "later": 0,
+   "miss": 0,
+   "flagged": 811,
+   "flagged_true": 13,
+   "reviewer_view": 17,
+   "reviewer_view_true": 13,
+   "load_median": 1,
+   "load_max": 3,
+   "before_median": 0,
+   "before_max": 2
+  },
+  "TPU": {
+   "verified": 10,
+   "exact": 9,
+   "later": 1,
+   "miss": 0,
+   "flagged": 161,
+   "flagged_true": 9,
+   "reviewer_view": 26,
+   "reviewer_view_true": 9,
+   "load_median": 2.5,
+   "load_max": 6,
+   "before_median": 1.5,
+   "before_max": 5
+  },
+  "Ascend": {
+   "verified": 12,
+   "exact": 7,
+   "later": 4,
+   "miss": 1,
+   "flagged": 1040,
+   "flagged_true": 7,
+   "reviewer_view": 27,
+   "reviewer_view_true": 7,
+   "load_median": 1.5,
+   "load_max": 7,
+   "before_median": 0.5,
+   "before_max": 6
+  }
+ }
+}

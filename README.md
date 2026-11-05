@@ -2,7 +2,7 @@
 
 A live indicator of how long new-architecture open-weight models wait for their **first platform-specific upstream support** on **Google TPU** and **Huawei Ascend**, relative to **CUDA**.
 
-- Site: https://aadhavr.github.io/tpu-support-tracker/ (embed: `/embed.html`)
+- Site: https://www.aadhavrajesh.com/tpu-support-tracker/ (embed: `/embed.html`)
 - Runs entirely on GitHub Actions (daily cron + manual dispatch). Uses only the built-in `GITHUB_TOKEN`.
 - Candidate events are found automatically. A human verifies each one by labelling its issue `verified` or `rejected`. Only verified events enter the numbers.
 
@@ -28,6 +28,35 @@ The seeded data reproduce the frozen numbers exactly. Tests check this:
 - Ascend − CUDA median 693.3 h (n = 12).
 - TPU trend ρ = −0.588, 90% CI [−0.868, −0.113] (n = 10).
 
+### Rule changes
+
+The candidate rule (step 3 below) changes only by dated entries here. Each was tested on history first (`tests/backtest_report_rules.md`).
+
+- **2026-11-05, P-B3 adopted: platform tag in the PR title (shared repos only).** In vllm and sglang, a whole-token `tpu`/`jax` or `npu`/`ascend` in the PR title counts as a platform match, even when no changed path has one. This mirrors the frozen P2 rule (`triage4/notes/kill_criteria.md`), under which a PR in vllm/sglang is attributed to a platform if its title or GitHub labels name the platform, or if its diff touches a platform path. The tracker uses the title only (not labels) and whole-token matching, as with paths. Backtest: no recall change alone; +1 TPU and +14 Ascend candidates over 19 months; max candidates before the verified PR unchanged (5 TPU, 6 Ascend).
+- **2026-11-05, P-B4 adopted: vllm-ascend release branches.** Commits on vllm-ascend `releases/` branches are scanned and dated by the first tag containing them. Untagged ones are marked "provisional: commit date". This mirrors the frozen dating rule (the earlier of the main merge and the first tagged release containing the commit). Backtest: Ascend exact-PR recall 6 → 7 of 12 (DeepSeek V4, vllm-ascend#8648); +192 Ascend candidates; max before the verified PR unchanged (6).
+- **2026-11-05, P-B1 rejected: match on `config.json` `model_type`.** Ascend recall +2 alone, but TPU DeepSeek V4 would have had 12 candidates before the verified PR (baseline 2), above the limit of 10.
+- **2026-11-05, P-B2 rejected: match on the model family name** (e.g. "Qwen3.5"). TPU +1 and Ascend +3 alone, but the same TPU DeepSeek V4 cell would have had 12 candidates before the verified PR.
+- **Acceptance rule used:** a change is kept only if, on every platform, the maximum number of candidates in a cell before the verified PR stays at or below 10.
+
+## How reliable is this tracker?
+
+Before going live, the candidate rule was run over 2025-04-01 to 2026-11-04 on the 13 new-architecture releases. It used the same code as the daily run, with GitHub answered from local clones. Its candidates were compared with the 35 hand-verified events. Final rule (with P-B3 and P-B4):
+
+| Platform | Exact PR flagged | Later PR instead | Missed | Precision, all flagged | Precision, reviewer view | Candidates per cell up to and including the verified PR (median / max) |
+|---|---|---|---|---|---|---|
+| CUDA | 13 / 13 | 0 | 0 | 1.6% (13 / 811) | 76.5% (13 / 17) | 1 / 3 |
+| TPU | 9 / 10 | 1 | 0 | 5.6% (9 / 161) | 34.6% (9 / 26) | 2.5 / 6 |
+| Ascend | 7 / 12 | 4 | 1 | 0.7% (7 / 1,040) | 25.9% (7 / 27) | 1.5 / 7 |
+
+**In-sample: rule tuned on these misses.** P-B1 to P-B4 were proposed after looking at the first backtest's misses, and the kept changes were chosen on the same history. These figures are therefore optimistic. Only future releases test the rule out of sample.
+
+- **Later PR instead:** the verified PR was not flagged, but a later PR in the same cell was. A reviewer who accepts it without looking back records a date that is too late. This happens in 4 of 12 Ascend cells (Qwen 3, Qwen 3.5, GLM-4.5, GLM-5) and 1 of 10 TPU cells (Qwen 3.5). Reviewers should check for earlier PRs before marking `verified`.
+- **Missed:** Ascend gpt-oss (sglang#14197) matched neither the class name nor the repo name.
+- **Precision, all flagged:** the share of all candidates that are the verified PR. It is low because each cell keeps drawing follow-up PRs after support lands.
+- **Precision, reviewer view:** the same share among the candidates a reviewer sees up to and including the verified PR, since review of a cell stops there.
+
+The numbers are in `data/reliability.json`, which the site also reads. The full report, with per-variant results and per-event outcomes, is in `tests/backtest_report_rules.md`. The first (baseline) backtest is in `tests/backtest_report.md`.
+
 ## Daily workflow (`.github/workflows/daily.yml`)
 
 1. **Reviews:** read the labels on open candidate issues. `verified` → event recorded (earliest verified candidate wins); `rejected` → the release stays open. An optional `upper-bound` label marks the event as an upper bound.
@@ -39,6 +68,8 @@ The seeded data reproduce the frozen numbers exactly. Tests check this:
 3. **Candidates:** for each open (new-architecture, unverified) release × platform, scan commits since the last run on the default branch of vllm-project/vllm, sgl-project/sglang, vllm-project/tpu-inference, sgl-project/sglang-jax and vllm-project/vllm-ascend. A commit is a candidate if:
    - (a) a changed file path, split on `/ _ - . = ,` and spaces, contains a **whole token** for the platform (TPU: `tpu`, `jax`, `pallas`; Ascend: `ascend`, `npu`). CUDA: any file under the repo's model directories. Substring matching is never used: `output` contains "tpu" and `input` contains "npu".
    - **and** (b) the diff or commit message contains the release's architectures class name or its HF repo name.
+   - In the shared repos (vllm, sglang), a PR whose **title** carries a whole-token platform tag (TPU: `tpu`, `jax`; Ascend: `npu`, `ascend`) also satisfies (a) (rule change P-B3).
+   - vllm-ascend's `releases/` branches are scanned as well as main; such commits are dated by the first tag containing them (rule change P-B4).
 
    Commits are mapped to merged PRs and dated with the dating rule. Each new candidate gets an issue labelled `candidate` + platform.
 4. **Signal:** if a non-Google lab's release gets a **verified** TPU event with gap below `threshold_days` (14), an issue labelled `signal` is opened. Releases under 30 days are also reported in `summary.json`.

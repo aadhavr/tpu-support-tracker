@@ -130,3 +130,44 @@ class Matching(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RuleChanges(unittest.TestCase):
+    """P-B1..P-B4 (adopted 2026-11-05)."""
+    rule = dict(model_type=True, family_name=True, title_tags=True)
+
+    def test_family_name(self):
+        from tracker.pipeline import family_name
+        self.assertEqual(family_name("Qwen/Qwen3.5-397B-A17B"), "Qwen3.5")
+        self.assertEqual(family_name("openai/gpt-oss-120b"), "gpt-oss")
+        self.assertEqual(family_name("deepseek-ai/DeepSeek-V4-Pro"), "DeepSeek-V4")
+        self.assertEqual(family_name("mistralai/Mistral-Large-3-675B-Instruct-2512"), "Mistral-Large-3")
+        self.assertEqual(family_name("google/gemma-4-31B-it"), "gemma-4")
+        self.assertEqual(family_name("moonshotai/Kimi-K2.5"), "Kimi-K2.5")
+
+    def test_family_whole_token_and_version_guard(self):
+        from tracker.pipeline import _token_regex
+        rx = _token_regex("DeepSeek-V4")
+        self.assertTrue(rx.search("[Model] DeepSeek V4 support"))
+        self.assertTrue(rx.search("models/deepseek_v4.py"))
+        self.assertFalse(rx.search("DeepSeek-V4.1-Flash"))
+        self.assertFalse(rx.search("DeepSeek-V41"))
+        rx = _token_regex("Qwen3.5")
+        self.assertTrue(rx.search("Add initial support for Qwen3.5, Mamba"))
+        self.assertTrue(rx.search("qwen3_5.py"))
+        self.assertFalse(rx.search("Qwen3.6"))
+
+    def test_model_type_match(self):
+        rel = dict(architecture="GlmMoeDsaForCausalLM", hf_repo="zai-org/GLM-5", model_type="glm_moe_dsa")
+        self.assertIsNone(text_matches(rel, "", ["+from .glm_moe_dsa import X"]))  # base rule: no match
+        self.assertEqual(text_matches(rel, "", ["+from .glm_moe_dsa import X"], dict(model_type=True)), "model_type:glm_moe_dsa")
+
+    def test_title_tags_shared_repos_only(self):
+        from tracker.pipeline import platform_matches
+        shared = dict(shared=True, cuda_model_dirs=("python/sglang/srt/models",))
+        paths = ["python/sglang/srt/layers/attention/hybrid_linear_attn_backend.py"]
+        self.assertIsNone(platform_matches("Ascend", paths, "[Ascend]Support qwen3.5", shared))  # base rule
+        self.assertEqual(platform_matches("Ascend", paths, "[Ascend]Support qwen3.5", shared, self.rule), "title")
+        self.assertIsNone(platform_matches("Ascend", paths, "[Ascend]Support qwen3.5", dict(shared=False), self.rule))
+        self.assertIsNone(platform_matches("TPU", paths, "Fix output shape", shared, self.rule))  # no substring 'tpu'
+        self.assertIsNone(platform_matches("Ascend", paths, "Refactor input pipeline", shared, self.rule))  # no 'npu'

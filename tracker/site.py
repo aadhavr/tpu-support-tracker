@@ -7,6 +7,7 @@ import shutil
 from datetime import datetime, timezone
 
 from .core import parse_ts
+from . import store
 from .store import ROOT, SNAP
 
 DOCS = os.path.join(ROOT, "docs")
@@ -212,6 +213,26 @@ METHOD = """<div class="note">
 </div>"""
 
 
+def reliability(rel):
+    """'How reliable is this tracker?' from data/reliability.json (written by scripts/backtest.py export)."""
+    if not rel:
+        return '<p class="note">No backtest available.</p>'
+    pct = lambda a, b: f"{100 * a / b:.1f}% <small>({a:,} / {b:,})</small>" if b else "n/a"
+    rows = ""
+    for p in ("CUDA", "TPU", "Ascend"):
+        q = rel["platforms"][p]
+        rows += (f"<tr><td>{p}</td><td>{q['exact']} / {q['verified']}</td><td>{q['later']}</td><td>{q['miss']}</td>"
+                 f"<td>{pct(q['flagged_true'], q['flagged'])}</td><td>{pct(q['reviewer_view_true'], q['reviewer_view'])}</td>"
+                 f"<td>{q['load_median']:g} / {q['load_max']}</td></tr>")
+    return f"""<div class="note">
+<p>Before going live, the candidate rule was run over {e(rel['window'])} on the 13 new-architecture releases and compared with the {sum(q['verified'] for q in rel['platforms'].values())} hand-verified events. Same code as the daily run; GitHub answered from local clones.</p>
+<p><b>In-sample: rule tuned on these misses.</b> Four rule changes were proposed from the first backtest's misses; two were kept (see the rule log in the <a href="{REPO_URL}#rule-changes">README</a>). These recall figures are therefore optimistic; only future releases test the rule out of sample.</p>
+</div>
+<table><thead><tr><th>Platform</th><th>Exact PR flagged</th><th>Later PR instead</th><th>Missed</th><th>Precision, all flagged</th><th>Precision, reviewer view</th><th>Candidates per cell up to and including the verified PR (median / max)</th></tr></thead>
+<tbody>{rows}</tbody></table>
+<p class="note"><b>Exact PR flagged:</b> the verified PR was a candidate. <b>Later PR instead:</b> it was not, but a later PR in the same cell was, so a reviewer would record a too-late date unless they look back. <b>Precision, all flagged:</b> share of all candidates in all cells that are the verified PR (most cells get many follow-up PRs after support lands). <b>Precision, reviewer view:</b> the same share counting only candidates a reviewer sees up to and including the verified PR, since review stops there. Full report: <a href="{REPO_URL}/blob/main/{e(rel['report'])}">{e(rel['report'])}</a>.</p>"""
+
+
 def build(releases, events, summary, now=None):
     now = now or datetime.now(timezone.utc)
     os.makedirs(DOCS, exist_ok=True)
@@ -229,6 +250,7 @@ def build(releases, events, summary, now=None):
 <h2>Open releases</h2>{tbl}
 <h2>Pending candidates</h2>{pend}
 <h2>Method</h2>{METHOD}
+<h2>How reliable is this tracker?</h2>{reliability(store.load("reliability", None))}
 <p class="note">Data: <a href="data/events.csv">events.csv</a> · <a href="data/releases.csv">releases.csv</a> ·
 <a href="data/summary.json">summary.json</a> · <a href="data/snapshots/">snapshots</a> · <a href="{REPO_URL}">source</a> ·
 <a href="embed.html">embed</a></p>

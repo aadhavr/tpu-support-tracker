@@ -11,7 +11,8 @@
   "hf_created": "2025-01-20T03:46:07Z",
   "first_weight_commit": "2025-01-20T06:55:26Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "deepseek_v3"
  },
  {
   "release_id": "R02",
@@ -25,7 +26,8 @@
   "hf_created": "2025-08-21T02:37:52Z",
   "first_weight_commit": "2025-08-21T06:17:38Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "deepseek_v3"
  },
  {
   "release_id": "R03",
@@ -39,7 +41,8 @@
   "hf_created": "2026-04-22T06:04:45Z",
   "first_weight_commit": "2026-04-23T09:08:15Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "deepseek_v4"
  },
  {
   "release_id": "R04",
@@ -53,7 +56,8 @@
   "hf_created": "2026-09-10T02:17:58Z",
   "first_weight_commit": "2026-09-10T03:11:52Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "deepseek_v41"
  },
  {
   "release_id": "R05",
@@ -67,7 +71,8 @@
   "hf_created": "2025-04-27T03:53:46Z",
   "first_weight_commit": "2025-04-28T09:09:23Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "qwen3_moe"
  },
  {
   "release_id": "R06",
@@ -81,7 +86,8 @@
   "hf_created": "2026-02-16T04:55:12Z",
   "first_weight_commit": "2026-02-16T06:25:03Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "qwen3_5_moe"
  },
  {
   "release_id": "R07",
@@ -95,7 +101,8 @@
   "hf_created": "2026-04-15T05:59:19Z",
   "first_weight_commit": "2026-04-15T05:59:19Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "qwen3_5_moe"
  },
  {
   "release_id": "R08",
@@ -109,7 +116,8 @@
   "hf_created": "2026-08-08T01:50:52Z",
   "first_weight_commit": "2026-08-09T03:56:15Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "qwen3_5_moe_text"
  },
  {
   "release_id": "R09",
@@ -123,7 +131,8 @@
   "hf_created": "2025-07-11T00:55:12Z",
   "first_weight_commit": "2025-07-11T02:09:51Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "kimi_k2"
  },
  {
   "release_id": "R10",
@@ -137,7 +146,8 @@
   "hf_created": "2026-01-01T06:06:03Z",
   "first_weight_commit": "2026-01-01T09:22:54Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "kimi_k25"
  },
  {
   "release_id": "R11",
@@ -151,7 +161,8 @@
   "hf_created": "2026-04-14T04:23:36Z",
   "first_weight_commit": "2026-04-14T06:12:18Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "kimi_k25"
  },
  {
   "release_id": "R12",
@@ -165,7 +176,8 @@
   "hf_created": "2026-06-13T06:42:57Z",
   "first_weight_commit": "2026-07-27T13:31:26Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "kimi_k3"
  },
  {
   "release_id": "R13",
@@ -179,7 +191,8 @@
   "hf_created": "2025-07-20T03:25:36Z",
   "first_weight_commit": "2025-07-28T04:44:00Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "glm4_moe"
  },
  {
   "release_id": "R14",
@@ -193,7 +206,8 @@
   "hf_created": "2026-02-11T04:55:46Z",
   "first_weight_commit": "2026-02-11T06:15:34Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "glm_moe_dsa"
  },
  {
   "release_id": "R15",
@@ -207,7 +221,8 @@
   "hf_created": "2026-08-25T06:42:50Z",
   "first_weight_commit": "2026-08-27T17:16:19Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "glm_moe_dsa"
  },
  {
   "release_id": "R16",
@@ -221,7 +236,8 @@
   "hf_created": "2025-10-22T13:45:10Z",
   "first_weight_commit": "2025-10-25T21:14:08Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "minimax_m2"
  },
  {
   "release_id": "R17",
@@ -235,7 +251,8 @@
   "hf_created": "2026-06-02T07:49:31Z",
   "first_weight_commit": "2026-06-12T12:52:11Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "minimax_m3_vl"
  },
  {
   "release_id": "R19",
@@ -249,7 +266,8 @@
   "hf_created": "2025-08-04T22:33:06Z",
   "first_weight_commit": "2025-08-04T23:36:56Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "gpt_oss"
  },
  {
   "release_id": "R21",
@@ -263,7 +281,8 @@
   "hf_created": "2026-03-11T18:22:36Z",
   "first_weight_commit": "2026-04-02T10:52:51Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": "gemma4"
  },
  {
   "release_id": "R22",
@@ -277,6 +296,7 @@
   "hf_created": "2025-11-28T18:05:12Z",
   "first_weight_commit": "2025-12-02T15:29:00Z",
   "first_seen_by_tracker": "2026-11-05",
-  "source": "frozen seed 2026-11-05"
+  "source": "frozen seed 2026-11-05",
+  "model_type": null
  }
 ]

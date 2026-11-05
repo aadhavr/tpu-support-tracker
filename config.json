@@ -1,7 +1,26 @@
 {
- "orgs": ["deepseek-ai", "Qwen", "zai-org", "moonshotai", "MiniMaxAI", "google", "mistralai", "openai", "meta-llama"],
- "lab_names": {"deepseek-ai": "DeepSeek", "Qwen": "Qwen (Alibaba)", "zai-org": "Zhipu (Z.ai)", "moonshotai": "Moonshot",
-               "MiniMaxAI": "MiniMax", "google": "Google", "mistralai": "Mistral", "openai": "OpenAI", "meta-llama": "Meta"},
+ "orgs": [
+  "deepseek-ai",
+  "Qwen",
+  "zai-org",
+  "moonshotai",
+  "MiniMaxAI",
+  "google",
+  "mistralai",
+  "openai",
+  "meta-llama"
+ ],
+ "lab_names": {
+  "deepseek-ai": "DeepSeek",
+  "Qwen": "Qwen (Alibaba)",
+  "zai-org": "Zhipu (Z.ai)",
+  "moonshotai": "Moonshot",
+  "MiniMaxAI": "MiniMax",
+  "google": "Google",
+  "mistralai": "Mistral",
+  "openai": "OpenAI",
+  "meta-llama": "Meta"
+ },
  "min_weight_gb": 10,
  "discover_created_since": "2026-11-01T00:00:00Z",
  "threshold_days": 14,
@@ -10,10 +29,52 @@
  "max_commit_pages": 5,
  "max_commit_details_per_repo": 300,
  "scan_repos": {
-  "vllm-project/vllm": {"platforms": ["CUDA", "TPU", "Ascend"], "cuda_model_dirs": ["vllm/model_executor/models", "vllm/models"]},
-  "sgl-project/sglang": {"platforms": ["CUDA", "TPU", "Ascend"], "cuda_model_dirs": ["python/sglang/srt/models"]},
-  "vllm-project/tpu-inference": {"platforms": ["TPU"]},
-  "sgl-project/sglang-jax": {"platforms": ["TPU"]},
-  "vllm-project/vllm-ascend": {"platforms": ["Ascend"]}
- }
+  "vllm-project/vllm": {
+   "platforms": [
+    "CUDA",
+    "TPU",
+    "Ascend"
+   ],
+   "cuda_model_dirs": [
+    "vllm/model_executor/models",
+    "vllm/models"
+   ],
+   "shared": true
+  },
+  "sgl-project/sglang": {
+   "platforms": [
+    "CUDA",
+    "TPU",
+    "Ascend"
+   ],
+   "cuda_model_dirs": [
+    "python/sglang/srt/models"
+   ],
+   "shared": true
+  },
+  "vllm-project/tpu-inference": {
+   "platforms": [
+    "TPU"
+   ]
+  },
+  "sgl-project/sglang-jax": {
+   "platforms": [
+    "TPU"
+   ]
+  },
+  "vllm-project/vllm-ascend": {
+   "platforms": [
+    "Ascend"
+   ]
+  }
+ },
+ "rule": {
+  "model_type": false,
+  "family_name": false,
+  "title_tags": true,
+  "release_branches": {
+   "vllm-project/vllm-ascend": "releases/"
+  }
+ },
+ "max_tags": 100
 }
