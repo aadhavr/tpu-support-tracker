@@ -1,0 +1,17 @@
+[
+ "DeepseekV3ForCausalLM",
+ "DeepseekV41ForCausalLM",
+ "DeepseekV4ForCausalLM",
+ "Gemma4ForConditionalGeneration",
+ "Glm4MoeForCausalLM",
+ "GlmMoeDsaForCausalLM",
+ "GptOssForCausalLM",
+ "KimiK25ForConditionalGeneration",
+ "KimiK3ForConditionalGeneration",
+ "MiniMaxM2ForCausalLM",
+ "MiniMaxM3SparseForConditionalGeneration",
+ "MistralLarge3ForCausalLM",
+ "Qwen3MoeForCausalLM",
+ "Qwen3_5MoeForCausalLM",
+ "Qwen3_5MoeForConditionalGeneration"
+]

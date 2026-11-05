@@ -1,0 +1,21 @@
+release_id,model,lab,hf_repo,architecture,new_arch,t0_utc,t0_note,first_seen_by_tracker,source
+R01,DeepSeek R1,DeepSeek,deepseek-ai/DeepSeek-R1,DeepseekV3ForCausalLM,False,2025-01-20T06:55:26Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R02,DeepSeek V3.1,DeepSeek,deepseek-ai/DeepSeek-V3.1,DeepseekV3ForCausalLM,False,2025-08-21T06:17:38Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R03,DeepSeek V4,DeepSeek,deepseek-ai/DeepSeek-V4-Pro,DeepseekV4ForCausalLM,True,2026-04-23T09:08:15Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R04,DeepSeek V4.1,DeepSeek,deepseek-ai/DeepSeek-V4.1-Flash,DeepseekV41ForCausalLM,True,2026-09-10T03:11:52Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R05,Qwen 3,Qwen (Alibaba),Qwen/Qwen3-235B-A22B,Qwen3MoeForCausalLM,True,2025-04-28T09:09:23Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R06,Qwen 3.5,Qwen (Alibaba),Qwen/Qwen3.5-397B-A17B,Qwen3_5MoeForConditionalGeneration,True,2026-02-16T06:25:03Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R07,Qwen 3.6,Qwen (Alibaba),Qwen/Qwen3.6-35B-A3B,Qwen3_5MoeForConditionalGeneration,False,2026-04-15T05:59:19Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R08,Qwen 3.8,Qwen (Alibaba),Qwen/Qwen3.8-2.4T-A95B,Qwen3_5MoeForCausalLM,False,2026-08-09T03:56:15Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R09,Kimi K2,Moonshot,moonshotai/Kimi-K2-Instruct,DeepseekV3ForCausalLM,False,2025-07-11T02:09:51Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R10,Kimi K2.5,Moonshot,moonshotai/Kimi-K2.5,KimiK25ForConditionalGeneration,True,2026-01-27T06:31:35Z,frozen [T0] correction: first public evidence (weights committed 2026-01-01),2026-11-05,frozen seed 2026-11-05
+R11,Kimi K2.6,Moonshot,moonshotai/Kimi-K2.6,KimiK25ForConditionalGeneration,False,2026-04-14T06:12:18Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R12,Kimi K3,Moonshot,moonshotai/Kimi-K3,KimiK3ForConditionalGeneration,True,2026-07-27T13:31:26Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R13,GLM-4.5,Zhipu (Z.ai),zai-org/GLM-4.5,Glm4MoeForCausalLM,True,2025-07-28T04:44:00Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R14,GLM-5,Zhipu (Z.ai),zai-org/GLM-5,GlmMoeDsaForCausalLM,True,2026-02-11T06:15:34Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R15,GLM-5.3,Zhipu (Z.ai),zai-org/GLM-5.3,GlmMoeDsaForCausalLM,False,2026-08-27T17:16:19Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R16,MiniMax-M2,MiniMax,MiniMaxAI/MiniMax-M2,MiniMaxM2ForCausalLM,True,2025-10-25T21:14:08Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R17,MiniMax-M3,MiniMax,MiniMaxAI/MiniMax-M3,MiniMaxM3SparseForConditionalGeneration,True,2026-06-12T12:52:11Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R19,gpt-oss,OpenAI,openai/gpt-oss-120b,GptOssForCausalLM,True,2025-08-04T23:36:56Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R21,Gemma 4,Google,google/gemma-4-31B-it,Gemma4ForConditionalGeneration,True,2026-04-02T10:52:51Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05
+R22,Mistral Large 3,Mistral,mistralai/Mistral-Large-3-675B-Instruct-2512,MistralLarge3ForCausalLM,True,2025-12-02T15:29:00Z,"max(HF repo creation, first weight-file commit)",2026-11-05,frozen seed 2026-11-05

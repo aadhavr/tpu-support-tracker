@@ -1,0 +1,202 @@
+{
+ "R01": {
+  "hf_repo": "deepseek-ai/DeepSeek-R1",
+  "created": "2025-01-20T03:46:07.000Z",
+  "first_weight_commit": "2025-01-20T06:55:26.000Z",
+  "first_weight_commit_id": "abf9bba58b8180037a228a50ed7ac547905e415d",
+  "t0": "2025-01-20T06:55:26.000Z",
+  "architectures": [
+   "DeepseekV3ForCausalLM"
+  ]
+ },
+ "R02": {
+  "hf_repo": "deepseek-ai/DeepSeek-V3.1",
+  "created": "2025-08-21T02:37:52.000Z",
+  "first_weight_commit": "2025-08-21T06:17:38.000Z",
+  "first_weight_commit_id": "c7fe4623a4fd23debe09bb40e04e46f88f4b2ddc",
+  "t0": "2025-08-21T06:17:38.000Z",
+  "architectures": [
+   "DeepseekV3ForCausalLM"
+  ]
+ },
+ "R03": {
+  "hf_repo": "deepseek-ai/DeepSeek-V4-Pro",
+  "created": "2026-04-22T06:04:45.000Z",
+  "first_weight_commit": "2026-04-23T09:08:15.000Z",
+  "first_weight_commit_id": "8ef7029eaaaf12e461dfd9483e65545ba0fbb9a9",
+  "t0": "2026-04-23T09:08:15.000Z",
+  "architectures": [
+   "DeepseekV4ForCausalLM"
+  ]
+ },
+ "R04": {
+  "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "created": "2026-09-10T02:17:58.000Z",
+  "first_weight_commit": "2026-09-10T03:11:52.000Z",
+  "first_weight_commit_id": "678ae2a2b0cd49e2441d737512f143b3e8d75663",
+  "t0": "2026-09-10T03:11:52.000Z",
+  "architectures": [
+   "DeepseekV41ForCausalLM"
+  ]
+ },
+ "R05": {
+  "hf_repo": "Qwen/Qwen3-235B-A22B",
+  "created": "2025-04-27T03:53:46.000Z",
+  "first_weight_commit": "2025-04-28T09:09:23.000Z",
+  "first_weight_commit_id": "732a7f4dba756cf2cb75b309d5df0726b9a86990",
+  "t0": "2025-04-28T09:09:23.000Z",
+  "architectures": [
+   "Qwen3MoeForCausalLM"
+  ]
+ },
+ "R06": {
+  "hf_repo": "Qwen/Qwen3.5-397B-A17B",
+  "created": "2026-02-16T04:55:12.000Z",
+  "first_weight_commit": "2026-02-16T06:25:03.000Z",
+  "first_weight_commit_id": "556af785fedb4908b43648afdc0fb5a19138edf7",
+  "t0": "2026-02-16T06:25:03.000Z",
+  "architectures": [
+   "Qwen3_5MoeForConditionalGeneration"
+  ]
+ },
+ "R07": {
+  "hf_repo": "Qwen/Qwen3.6-35B-A3B",
+  "created": "2026-04-15T05:59:19.000Z",
+  "first_weight_commit": "2026-04-15T05:59:19.000Z",
+  "first_weight_commit_id": "7da1103448ba36029c34ce1a9a741dfe93ee0c50",
+  "t0": "2026-04-15T05:59:19.000Z",
+  "architectures": [
+   "Qwen3_5MoeForConditionalGeneration"
+  ]
+ },
+ "R08": {
+  "hf_repo": "Qwen/Qwen3.8-2.4T-A95B",
+  "created": "2026-08-08T01:50:52.000Z",
+  "first_weight_commit": "2026-08-09T03:56:15.000Z",
+  "first_weight_commit_id": "f84a3dbf08869f3a91d9d514c573cdecbd7e03bd",
+  "t0": "2026-08-09T03:56:15.000Z",
+  "architectures": [
+   "Qwen3_5MoeForCausalLM"
+  ]
+ },
+ "R09": {
+  "hf_repo": "moonshotai/Kimi-K2-Instruct",
+  "created": "2025-07-11T00:55:12.000Z",
+  "first_weight_commit": "2025-07-11T02:09:51.000Z",
+  "first_weight_commit_id": "22bf139598edbbbcd9226c6ea392200d4b53f4b6",
+  "t0": "2025-07-11T02:09:51.000Z",
+  "architectures": [
+   "DeepseekV3ForCausalLM"
+  ]
+ },
+ "R10": {
+  "hf_repo": "moonshotai/Kimi-K2.5",
+  "created": "2026-01-01T06:06:03.000Z",
+  "first_weight_commit": "2026-01-01T09:22:54.000Z",
+  "first_weight_commit_id": "70a8ad02d86dbb7459abd22b8a4feca294d2c993",
+  "t0": "2026-01-01T09:22:54.000Z",
+  "architectures": [
+   "KimiK25ForConditionalGeneration"
+  ]
+ },
+ "R11": {
+  "hf_repo": "moonshotai/Kimi-K2.6",
+  "created": "2026-04-14T04:23:36.000Z",
+  "first_weight_commit": "2026-04-14T06:12:18.000Z",
+  "first_weight_commit_id": "e0ee936b6220f8a475e3d00f03ea7fcdde58c360",
+  "t0": "2026-04-14T06:12:18.000Z",
+  "architectures": [
+   "KimiK25ForConditionalGeneration"
+  ]
+ },
+ "R12": {
+  "hf_repo": "moonshotai/Kimi-K3",
+  "created": "2026-06-13T06:42:57.000Z",
+  "first_weight_commit": "2026-07-27T13:31:26.000Z",
+  "first_weight_commit_id": "c5d1dd4c428bd1ce8b88c5044f3b6ccde9e3b721",
+  "t0": "2026-07-27T13:31:26.000Z",
+  "architectures": [
+   "KimiK3ForConditionalGeneration"
+  ]
+ },
+ "R13": {
+  "hf_repo": "zai-org/GLM-4.5",
+  "created": "2025-07-20T03:25:36.000Z",
+  "first_weight_commit": "2025-07-28T04:44:00.000Z",
+  "first_weight_commit_id": "2a2aec4fc0d784c92d9face8799251d48c32f664",
+  "t0": "2025-07-28T04:44:00.000Z",
+  "architectures": [
+   "Glm4MoeForCausalLM"
+  ]
+ },
+ "R14": {
+  "hf_repo": "zai-org/GLM-5",
+  "created": "2026-02-11T04:55:46.000Z",
+  "first_weight_commit": "2026-02-11T06:15:34.000Z",
+  "first_weight_commit_id": "22ce68ad9a4707fad5356209fee6c54ae2c4cd87",
+  "t0": "2026-02-11T06:15:34.000Z",
+  "architectures": [
+   "GlmMoeDsaForCausalLM"
+  ]
+ },
+ "R15": {
+  "hf_repo": "zai-org/GLM-5.3",
+  "created": "2026-08-25T06:42:50.000Z",
+  "first_weight_commit": "2026-08-27T17:16:19.000Z",
+  "first_weight_commit_id": "7cda81930d6e4cef42f48555de830aa32ecdde28",
+  "t0": "2026-08-27T17:16:19.000Z",
+  "architectures": [
+   "GlmMoeDsaForCausalLM"
+  ]
+ },
+ "R16": {
+  "hf_repo": "MiniMaxAI/MiniMax-M2",
+  "created": "2025-10-22T13:45:10.000Z",
+  "first_weight_commit": "2025-10-25T21:14:08.000Z",
+  "first_weight_commit_id": "79891b6dbd5a9742f4072dd27088f0df7240b62d",
+  "t0": "2025-10-25T21:14:08.000Z",
+  "architectures": [
+   "MiniMaxM2ForCausalLM"
+  ]
+ },
+ "R17": {
+  "hf_repo": "MiniMaxAI/MiniMax-M3",
+  "created": "2026-06-02T07:49:31.000Z",
+  "first_weight_commit": "2026-06-12T12:52:11.000Z",
+  "first_weight_commit_id": "3a41b311ffa5719cef48fed3974ccf2cc03733ea",
+  "t0": "2026-06-12T12:52:11.000Z",
+  "architectures": [
+   "MiniMaxM3SparseForConditionalGeneration"
+  ]
+ },
+ "R19": {
+  "hf_repo": "openai/gpt-oss-120b",
+  "created": "2025-08-04T22:33:06.000Z",
+  "first_weight_commit": "2025-08-04T23:36:56.000Z",
+  "first_weight_commit_id": "8c0580383cb1e6a9157669336ade6797a024cd9a",
+  "t0": "2025-08-04T23:36:56.000Z",
+  "architectures": [
+   "GptOssForCausalLM"
+  ]
+ },
+ "R21": {
+  "hf_repo": "google/gemma-4-31B-it",
+  "created": "2026-03-11T18:22:36.000Z",
+  "first_weight_commit": "2026-04-02T10:52:51.000Z",
+  "first_weight_commit_id": "419b2efe421994fdfd3394e621983d4cc511cd4f",
+  "t0": "2026-04-02T10:52:51.000Z",
+  "architectures": [
+   "Gemma4ForConditionalGeneration"
+  ]
+ },
+ "R22": {
+  "hf_repo": "mistralai/Mistral-Large-3-675B-Instruct-2512",
+  "created": "2025-11-28T18:05:12.000Z",
+  "first_weight_commit": "2025-12-02T15:29:00.000Z",
+  "first_weight_commit_id": "f82b8c4a7d17376fea8b9603751bed9bc43bf6c0",
+  "t0": "2025-12-02T15:29:00.000Z",
+  "architectures": [
+   "?HTTP Error 404: Not Found"
+  ]
+ }
+}
