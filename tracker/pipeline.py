@@ -7,6 +7,16 @@ from .core import gap_hours, iso, parse_ts, path_matches_platform, relative_gap_
 
 WEIGHT_RE = re.compile(r"\.(safetensors|bin|pt|gguf)$")
 PLATFORMS = ("CUDA", "TPU", "Ascend")
+# Separate TPU event kinds (reviewer-labelled), kept beside the frozen first-platform-specific event.
+KINDS = ("runs", "optimized")
+KIND_TEXT = {"runs": "the model loads and serves on TPU on main or a tagged release (enabling PR, supported-models doc "
+                     "entry, or CI/validation pass)",
+             "optimized": "model-specific TPU kernels or layers merged"}
+
+
+def _empty_kind():
+    return dict(status="none", url=None, repo=None, event_at=None, dating_basis=None, gap_h=None, relative_gap_h=None,
+                evidence=None, issue=None, author_label=None, authors=[])
 LABELS = {
     "candidate": ("fbca04", "Candidate support event awaiting human review"),
     "verified": ("0e8a16", "Reviewer confirmed: enables this model on this platform"),
@@ -16,6 +26,8 @@ LABELS = {
     "CUDA": ("76b900", "Platform: CUDA"),
     "TPU": ("4285f4", "Platform: TPU"),
     "Ascend": ("c7000b", "Platform: Ascend"),
+    "runs": ("1d76db", "TPU kind: model loads and serves on TPU (enabling PR, supported-models doc, CI/validation pass)"),
+    "optimized": ("0052cc", "TPU kind: model-specific TPU kernels or layers merged"),
 }
 
 
@@ -43,20 +55,55 @@ def compute_t0(hf, repo, created_at, max_commits=15):
     return None, None
 
 
+def _empty_event(rid, p, new_arch):
+    ev = dict(release_id=rid, platform=p, status="none" if new_arch else "not tracked (reused architecture)", url=None,
+              repo=None, event_at=None, dating_basis=None, gap_h=None, relative_gap_h=None, upper_bound=False, issue=None,
+              candidates=[])
+    if p == "TPU":
+        ev["kinds"] = {k: _empty_kind() for k in KINDS}
+        ev["author_label"] = None
+        ev["authors"] = []
+    return ev
+
+
 def discover_releases(hf, cfg, releases, known, events, today, log):
+    """New releases, detected by the FIRST APPEARANCE OF A NEW `architectures` CLASS, whatever the repo creation date.
+
+    Each org's model list is read twice (newest-created and most-recently-modified, with config expanded), so a repo
+    created long ago that first receives weights now is still seen (the Mistral Large 4 case: repo created 2026-09-30,
+    weights 2026-10-29). A class not in `known` becomes a new-architecture release if its T0 (max(repo creation, first
+    weight commit)) is on or after cfg["new_arch_since"]; a class whose first T0 is older is added to `known` silently
+    (it predates the tracker). Repos with an already-known class are tracked as reused releases only if created after
+    cfg["discover_created_since"].
+    """
     tracked = {r["hf_repo"] for r in releases}
-    since = parse_ts(cfg["discover_created_since"])
+    arch_since = parse_ts(cfg.get("new_arch_since") or cfg["discover_created_since"])
+    reuse_since = parse_ts(cfg["discover_created_since"])
     min_bytes = cfg["min_weight_gb"] * 1e9
     added = []
     for org in cfg["orgs"]:
         try:
-            models = hf.list_models(org)
+            models = hf.list_models(org, sort="createdAt") + hf.list_models(org, sort="lastModified")
         except Exception as e:  # noqa: BLE001 - keep the daily run going
             log(f"[releases] {org}: list failed ({e})")
             continue
-        for m in sorted(models, key=lambda m: m.get("createdAt", "")):
+        uniq = {}
+        for m in models:
+            uniq.setdefault(m["id"], m)
+        for m in sorted(uniq.values(), key=lambda m: m.get("createdAt") or ""):
             repo, created = m["id"], m.get("createdAt")
-            if repo in tracked or not created or parse_ts(created) < since:
+            if repo in tracked or not created:
+                continue
+            archs = ((m.get("config") or {}).get("architectures") or [])
+            model_type = (m.get("config") or {}).get("model_type")
+            if not archs:  # listing without config (or no config.json): fall back to the raw file
+                if parse_ts(created) < reuse_since:
+                    continue
+                archs, model_type = hf.config_arch_and_type(repo)
+                if not archs:
+                    continue
+            new_arch = archs[0] not in known
+            if not new_arch and parse_ts(created) < reuse_since:
                 continue
             try:
                 info = hf.model_info(repo)
@@ -66,15 +113,14 @@ def discover_releases(hf, cfg, releases, known, events, today, log):
             wb = weight_bytes(info)
             if wb < min_bytes:
                 continue
-            archs, model_type = hf.config_arch_and_type(repo)
-            if not archs:
-                log(f"[releases] {repo}: skipped (no config.json architectures)")
-                continue
             t0, wc = compute_t0(hf, repo, created)
             if t0 is None:
-                log(f"[releases] {repo}: skipped (no weight-file commit found)")
+                log(f"[releases] {repo}: skipped (no weight-file commit found yet)")
                 continue
-            new_arch = archs[0] not in known
+            if new_arch and parse_ts(t0) < arch_since:
+                known.update(archs)  # class predates the tracker window: record it as known, no release
+                log(f"[releases] {repo}: class {archs[0]} first seen with T0 {t0}, before {iso(arch_since)}; marked known")
+                continue
             r = dict(release_id=_next_release_id(releases + added), model=repo.split("/")[1], lab=cfg["lab_names"].get(org, org),
                      hf_repo=repo, architecture=archs[0], model_type=model_type, new_arch=new_arch, t0_utc=t0,
                      t0_note="max(HF repo creation, first weight-file commit)", hf_created=iso(parse_ts(created)),
@@ -83,10 +129,7 @@ def discover_releases(hf, cfg, releases, known, events, today, log):
             known.update(archs)
             tracked.add(repo)
             for p in PLATFORMS:
-                events.append(dict(release_id=r["release_id"], platform=p,
-                                   status="none" if new_arch else "not tracked (reused architecture)", url=None, repo=None,
-                                   event_at=None, dating_basis=None, gap_h=None, relative_gap_h=None, upper_bound=False,
-                                   issue=None, candidates=[]))
+                events.append(_empty_event(r["release_id"], p, new_arch))
             log(f"[releases] new release {r['release_id']} {repo} arch={archs[0]} new_arch={new_arch} T0={t0}")
     releases.extend(added)
     return added
@@ -108,8 +151,55 @@ def open_targets(releases, events):
             continue
         for p in PLATFORMS:
             e = _ev(events, r["release_id"], p)
-            if e and e["status"] != "verified":
+            kinds_open = p == "TPU" and e is not None and any(k["status"] != "verified" for k in (e.get("kinds") or {}).values())
+            if e and (e["status"] != "verified" or kinds_open):
                 out.append((r, p))
+    return out
+
+
+# ---------------------------------------------------------------- fork repos (TorchTPU engines, torch_tpu)
+SYNC_TITLE = re.compile(r"^\s*\[sync\]|^merge (branch|remote-tracking branch) .*upstream|^sync (with )?upstream", re.I)
+
+
+def fork_skip_reason(gh, repo, rc, sha, title, committed_at):
+    """Why a commit in a repo with inherited history is not counted (None = counted).
+
+    Only commits that are NOT reachable from the upstream parent count, and nothing is dated before rc["not_before"]
+    (pre-launch commits were probably not public). Upstream reachability: the commit id exists in the upstream repo
+    (these repos are history copies, not GitHub forks, so a shared id means inherited history). Squash-synced upstream
+    changes ("[Sync] ..." titles) get new ids, so they are excluded by title."""
+    nb = rc.get("not_before")
+    if nb and parse_ts(committed_at) < parse_ts(nb):
+        return f"dated before {nb}"
+    if SYNC_TITLE.search(title or ""):
+        return "upstream sync commit"
+    for up in rc.get("upstream", []):
+        try:
+            gh.get(f"/repos/{up}/commits/{sha}")
+            return f"reachable from upstream {up}"
+        except urllib.error.HTTPError as e:
+            if e.code not in (404, 422):
+                raise
+        except LookupError:
+            pass
+    return None
+
+
+_KERNEL_TOK = {"pallas", "kernel", "kernels", "megakernel", "mosaic", "ops", "sparsecore"}
+_RUNS_TOK = {"supported", "test", "tests", "ci", "recipe", "recipes", "registry", "workflows", "validated", "cookbook"}
+
+
+def kind_hints(paths, platform):
+    """Automatic hints for the reviewer (not a rule): 'optimized' if a platform path has a kernel token,
+    'runs' if a changed path is a supported-models doc, test, CI or recipe file."""
+    if platform != "TPU":
+        return []
+    from .core import path_tokens
+    out = []
+    if any(path_matches_platform(x, "TPU") and set(path_tokens(x)) & _KERNEL_TOK for x in paths):
+        out.append("optimized")
+    if any(set(path_tokens(x)) & _RUNS_TOK for x in paths):
+        out.append("runs")
     return out
 
 
@@ -236,7 +326,10 @@ def scan_candidates(gh, cfg, releases, events, since, log):
             continue
         try:
             branch = gh.get(f"/repos/{repo}")["default_branch"]
-            commits = _list_commits(gh, repo, rc, branch, plats, since, cfg)
+            rsince = since
+            if rc.get("not_before") and parse_ts(rc["not_before"]) > parse_ts(since):
+                rsince = iso(parse_ts(rc["not_before"]))
+            commits = _list_commits(gh, repo, rc, branch, plats, rsince, cfg)
         except Exception as e:  # noqa: BLE001
             log(f"[candidates] {repo}: listing failed ({e})")
             continue
@@ -252,6 +345,10 @@ def scan_candidates(gh, cfg, releases, events, since, log):
             patches = [f.get("patch", "") for f in files]
             msg = d["commit"]["message"]
             title = msg.splitlines()[0] if msg else ""
+            if rc.get("upstream") or rc.get("not_before"):
+                why = fork_skip_reason(gh, repo, rc, sha, title, d["commit"]["committer"]["date"])
+                if why:
+                    continue
             for r, p in targets:
                 if p not in plats:
                     continue
@@ -285,7 +382,8 @@ def scan_candidates(gh, cfg, releases, events, since, log):
                             url=pr["html_url"] if pr else f"https://github.com/{repo}/commit/{sha}", sha=sha,
                             merged_at=iso(ev_at), dating_basis=basis, on_default_branch=on_main, files_changed=len(paths),
                             files=[x for x in paths if path_matches_platform(x, p, rc.get("cuda_model_dirs", ()))][:30],
-                            matched=hit, platform_match=how, issue=None, status="candidate", found=iso(now_utc()))
+                            matched=hit, platform_match=how, issue=None, status="candidate", found=iso(now_utc()),
+                            kind_hints=kind_hints(paths, p), kinds=[])
                 ev = _ev(events, r["release_id"], p)
                 ev["candidates"].append(cand)
                 if ev["status"] == "none":
@@ -295,8 +393,23 @@ def scan_candidates(gh, cfg, releases, events, since, log):
     return found
 
 
-def open_candidate_issues(gh, found):
+def _authors_md(people):
+    if not people:
+        return "(not computed)"
+    rows = [f"- {x['role']}: `{x['login'] or x['name'] or '?'}` ({x['email_domain'] or 'no email'}) -> **{x['label']}** — {x['evidence']}"
+            for x in people]
+    return "\n".join(rows)
+
+
+def open_candidate_issues(gh, found, with_authors=True):
+    from . import authors as A
     for r, p, c in found:
+        if with_authors and p == "TPU" and not c.get("authors"):
+            try:
+                c["authors"] = A.fetch_people(gh, c["repo"], pr=c["pr"], sha=None if c["pr"] else c["sha"])
+                c["author_label"] = A.event_label(c["authors"])
+            except Exception:  # noqa: BLE001
+                c["authors"], c["author_label"] = [], None
         ref = f"{c['repo']}#{c['pr']}" if c["pr"] else f"{c['repo']}@{c['sha'][:10]}"
         title = f"Candidate: {r['model']} on {p} — {ref}"
         body = "\n".join([
@@ -309,7 +422,17 @@ def open_candidate_issues(gh, found):
             "",
             f"**Question:** Does this PR enable {r['model']} specifically (not only a shared component, test or feature) on {p}? "
             "Label 'verified' or 'rejected'. (Optional: add 'upper-bound' if it only shows the model already ran.)",
-        ])
+        ] + ([
+            "",
+            "**TPU event kinds (separate from the question above; add either label, both, or neither):**",
+            f"- `runs`: {KIND_TEXT['runs']}.",
+            f"- `optimized`: {KIND_TEXT['optimized']}.",
+            f"Automatic hints (not a rule): {', '.join(c.get('kind_hints') or []) or 'none'}.",
+            "",
+            f"**Authors (evidence rules: commit email domain, public org, stated employer; else unknown):** "
+            f"{c.get('author_label') or 'not computed'}",
+            _authors_md(c.get("authors")),
+        ] if p == "TPU" else []))
         res = gh.create_issue(title, body, ["candidate", p])
         c["issue"] = res.get("number")
 
@@ -319,20 +442,28 @@ def apply_reviews(gh, releases, events, log):
     rel = {r["release_id"]: r for r in releases}
     changed = False
     for e in events:
+        kinds_open = e["platform"] == "TPU" and any(k["status"] != "verified" for k in (e.get("kinds") or {}).values())
         for c in e["candidates"]:
-            if not c.get("issue") or c["status"] in ("verified", "rejected"):
+            if not c.get("issue") or (c["status"] in ("verified", "rejected", "kind only") and not kinds_open):
                 continue
             try:
                 labels = {lb["name"] for lb in gh.issue(c["issue"]).get("labels", [])}
             except Exception as ex:  # noqa: BLE001
                 log(f"[verify] issue #{c['issue']}: read failed ({ex})")
                 continue
+            kinds = sorted(labels & set(KINDS))
+            if kinds != sorted(c.get("kinds") or []):
+                c["kinds"] = kinds
+                changed = True
             if "verified" in labels:
                 c["status"] = "verified"
                 c["upper_bound"] = "upper-bound" in labels
                 changed = True
-            elif "rejected" in labels:
+            elif "rejected" in labels and not kinds:
                 c["status"] = "rejected"
+                changed = True
+            elif "rejected" in labels:  # not the first enabling event, but a reviewer-confirmed kind
+                c["status"] = "kind only"
                 changed = True
         ver = [c for c in e["candidates"] if c["status"] == "verified"]
         if ver and e["status"] != "verified":
@@ -343,12 +474,43 @@ def apply_reviews(gh, releases, events, log):
             log(f"[verify] {rel[e['release_id']]['model']} / {e['platform']} verified: {best['url']} gap {e['gap_h']} h")
         elif e["status"] == "candidate" and not any(c["status"] == "candidate" for c in e["candidates"]):
             e["status"] = "none"  # all rejected: stays open for later candidates
-    # relative gaps (T0-independent)
-    for e in events:
-        if e["platform"] != "CUDA" and e["status"] == "verified":
-            cu = _ev(events, e["release_id"], "CUDA")
-            e["relative_gap_h"] = relative_gap_hours(e["gap_h"], cu["gap_h"]) if cu and cu["status"] == "verified" else None
+        if e["platform"] == "TPU":
+            apply_kinds(e, rel[e["release_id"]])
+        if e["platform"] == "TPU" and e["status"] == "verified" and e.get("author_label") is None:
+            best = next((c for c in e["candidates"] if c["url"] == e["url"]), None)
+            if best is not None and best.get("author_label"):
+                e["author_label"], e["authors"] = best["author_label"], best.get("authors", [])
+    relative_gaps(events)
     return changed
+
+
+def apply_kinds(e, release):
+    """Each TPU kind = the earliest candidate a reviewer labelled with that kind (its own date, link and authors)."""
+    e.setdefault("kinds", {k: _empty_kind() for k in KINDS})
+    for k in KINDS:
+        ks = [c for c in e["candidates"] if k in (c.get("kinds") or [])]
+        cur = e["kinds"].setdefault(k, _empty_kind())
+        if not ks:
+            continue
+        best = min(ks, key=lambda c: parse_ts(c["merged_at"]))
+        if cur["status"] == "verified" and cur["url"] == best["url"]:
+            continue
+        cur.update(status="verified", url=best["url"], repo=best["repo"], event_at=best["merged_at"],
+                   dating_basis=best["dating_basis"], issue=best.get("issue"), evidence=f"reviewer label '{k}'",
+                   gap_h=gap_hours(best["merged_at"], release["t0_utc"]), author_label=best.get("author_label"),
+                   authors=best.get("authors", []))
+
+
+def relative_gaps(events):
+    """Relative gaps (T0-independent) for the first-platform-specific events and the TPU kinds."""
+    for e in events:
+        cu = _ev(events, e["release_id"], "CUDA")
+        cu_gap = cu["gap_h"] if cu and cu["status"] == "verified" else None
+        if e["platform"] != "CUDA" and e["status"] == "verified":
+            e["relative_gap_h"] = relative_gap_hours(e["gap_h"], cu_gap)
+        for k in (e.get("kinds") or {}).values():
+            if k["status"] == "verified":
+                k["relative_gap_h"] = relative_gap_hours(k["gap_h"], cu_gap)
 
 
 # ---------------------------------------------------------------- 4. signal
@@ -378,3 +540,14 @@ def signals(gh, cfg, releases, events, state, log):
         log(f"[signal] {key} gap {days} d")
     state["signals_sent"] = sorted(sent)
     return out
+
+
+def backlog_candidates(releases, events):
+    """Candidates still without an issue (backfill / pre-checked ones), oldest first."""
+    rel = {r["release_id"]: r for r in releases}
+    out = []
+    for e in events:
+        for c in e["candidates"]:
+            if c["status"] == "candidate" and not c.get("issue"):
+                out.append((rel[e["release_id"]], e["platform"], c))
+    return sorted(out, key=lambda x: x[2]["merged_at"])

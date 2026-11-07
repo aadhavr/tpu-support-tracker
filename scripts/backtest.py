@@ -30,6 +30,7 @@ class LocalGit:
         self.calls = 0
         self.dry_run = True
         self.cache_dir = cache_dir  # optional on-disk cache of commit details (speed only; not part of the rule)
+        self.exist_only = set()  # upstream repos of a scanned fork: /commits/<sha> answers only "exists upstream?"
 
     def _d(self, repo):
         return os.path.join(self.dir, repo.replace("/", "_", 1))
@@ -74,6 +75,14 @@ class LocalGit:
                 args += ["--", params["path"]]
             return [{"sha": s} for s in self._git(repo, *args).split()]
         m = re.match(r"/commits/([0-9a-f]{7,40})(/pulls)?$", rest)
+        if m and not m.group(2) and repo in self.exist_only:
+            # Upstream reachability for fork repos: the commit must be reachable from the upstream clone's own refs
+            # (origin/* branches), not from fork refs or tags that a shared clone may also hold.
+            out = self._git(repo, "for-each-ref", "--count=1", "--contains", m.group(1), "refs/remotes/origin")
+            if out.strip():
+                return {"sha": m.group(1)}
+            import urllib.error
+            raise urllib.error.HTTPError(path, 404, "not in upstream", {}, None)
         if m and not m.group(2):
             sha = m.group(1)
             if self.cache_dir:
@@ -158,13 +167,15 @@ def scan(clones_dir, repo, out, variant="baseline", cache_dir=None, since=SINCE,
     cfg["rule"] = variant_rule(variant)
     cfg["scan_repos"] = {repo: cfg["scan_repos"][repo]}
     cfg["max_commit_details_per_repo"] = 10 ** 9
-    releases = [r for r in store.load("releases") if r["new_arch"]]
+    # The 13 frozen new-architecture releases only (releases added later have no verified reference events).
+    releases = [r for r in store.load("releases") if r["new_arch"] and r.get("source", "").startswith("frozen")]
     events = []
     for r in releases:  # all 13 x 3 open, no candidates (backtest starts blank)
         for p in PLATFORMS:
             events.append(dict(release_id=r["release_id"], platform=p, status="none", url=None, repo=None, event_at=None,
                                dating_basis=None, gap_h=None, relative_gap_h=None, upper_bound=False, issue=None, candidates=[]))
     gh = LocalGit(clones_dir, until, cache_dir=cache_dir)
+    gh.exist_only = set(cfg["scan_repos"][repo].get("upstream", []))
     found = scan_candidates(gh, cfg, releases, events, since, log=lambda *a: None)
     rows = [dict(release_id=r["release_id"], platform=p, **{k: c[k] for k in ("repo", "pr", "url", "sha", "merged_at", "matched", "files")})
             for r, p, c in found]
@@ -193,7 +204,7 @@ def _find_sha(gh, repo, url):
 
 def report(out_dir, clones_dir, report_path):
     cfg = json.load(open(os.path.join(store.ROOT, "config.json")))
-    rel = {r["release_id"]: r for r in store.load("releases") if r["new_arch"]}
+    rel = {r["release_id"]: r for r in store.load("releases") if r["new_arch"] and r.get("source", "").startswith("frozen")}
     ver = [e for e in store.load("events") if e["status"] == "verified" and e["release_id"] in rel]
     cands, meta = [], {}
     for fn in sorted(os.listdir(out_dir)):
@@ -323,7 +334,7 @@ def load_variant(d):
 
 
 def metrics(cands):
-    rel = {r["release_id"]: r for r in store.load("releases") if r["new_arch"]}
+    rel = {r["release_id"]: r for r in store.load("releases") if r["new_arch"] and r.get("source", "").startswith("frozen")}
     ver = {(e["release_id"], e["platform"]): e for e in store.load("events") if e["status"] == "verified" and e["release_id"] in rel}
     by = {}
     for c in cands:

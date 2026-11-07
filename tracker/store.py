@@ -32,7 +32,7 @@ def save(name, obj):
 def list_snapshots():
     if not os.path.isdir(SNAP):
         return []
-    return sorted(f for f in os.listdir(SNAP) if f.endswith(".json"))
+    return sorted(f for f in os.listdir(SNAP) if f.endswith(".json") and os.path.isfile(os.path.join(SNAP, f)))
 
 
 def latest_snapshot():
@@ -56,5 +56,19 @@ def write_snapshot(date, summary, force=False):
         return False
     with open(target, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return True
+
+
+def write_dated(name, date, obj):
+    """data/snapshots/<name>/<date>.json (a subdirectory, so the summary snapshot list is unaffected);
+    never overwrites an existing dated file."""
+    d = os.path.join(SNAP, name)
+    os.makedirs(d, exist_ok=True)
+    target = os.path.join(d, f"{date}.json")
+    if os.path.exists(target):
+        return False
+    with open(target, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False)
         f.write("\n")
     return True

@@ -23,8 +23,19 @@
  },
  "min_weight_gb": 10,
  "discover_created_since": "2026-11-01T00:00:00Z",
+ "new_arch_since": "2026-10-20T00:00:00Z",
  "threshold_days": 14,
  "also_report_days": 30,
+ "scorecard": {
+  "since": "2026-10-20T00:00:00Z",
+  "window_days": 14,
+  "prediction": "of the next five, at most two within 14 days",
+  "prediction_n": 5,
+  "prediction_max_within": 2,
+  "exclude_labs": [
+   "Google"
+  ]
+ },
  "first_run_lookback_days": 2,
  "max_commit_pages": 5,
  "max_commit_details_per_repo": 300,
@@ -66,6 +77,31 @@
    "platforms": [
     "Ascend"
    ]
+  },
+  "vllm-project/vllm-torchtpu": {
+   "platforms": [
+    "TPU"
+   ],
+   "upstream": [
+    "vllm-project/tpu-inference"
+   ],
+   "not_before": "2026-10-20T00:00:00Z"
+  },
+  "sgl-project/sglang-torchtpu": {
+   "platforms": [
+    "TPU"
+   ],
+   "upstream": [
+    "sgl-project/sglang"
+   ],
+   "not_before": "2026-10-20T00:00:00Z"
+  },
+  "google-pytorch/torch_tpu": {
+   "platforms": [
+    "TPU"
+   ],
+   "upstream": [],
+   "not_before": "2026-10-20T00:00:00Z"
   }
  },
  "rule": {

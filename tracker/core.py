@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 # Substring matching is a known bug: 'output' contains 'tpu', 'input' contains 'npu'.
 _SPLIT = re.compile(r"[/_\-.=, ]+")
 PLATFORM_TOKENS = {
-    "TPU": {"tpu", "jax", "pallas"},
+    "TPU": {"tpu", "jax", "pallas", "torchtpu"},
     "Ascend": {"ascend", "npu"},
 }
 

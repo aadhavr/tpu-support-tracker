@@ -17,7 +17,14 @@ FONT = "'IBM Plex Sans', 'Helvetica Neue', Arial, system-ui, sans-serif"
 
 EVENT_COLUMNS = ["release_id", "model", "lab", "hf_repo", "architecture", "new_arch", "t0_utc", "platform", "status",
                  "event_url", "event_repo", "event_at", "dating_basis", "gap_h", "gap_days", "relative_gap_h",
-                 "relative_gap_days", "upper_bound", "issue"]
+                 "relative_gap_days", "upper_bound", "issue", "author_label",
+                 "runs_status", "runs_url", "runs_at", "runs_relative_gap_h", "runs_author_label",
+                 "optimized_status", "optimized_url", "optimized_at", "optimized_relative_gap_h", "optimized_author_label",
+                 "note"]
+SCORECARD_COLUMNS = ["release_id", "model", "lab", "t0_utc", "architecture", "cuda_state", "cuda_at", "cuda_url",
+                     "tpu_state", "tpu_at", "tpu_url", "tpu_runs_state", "tpu_runs_at", "tpu_runs_url",
+                     "tpu_optimized_state", "tpu_optimized_at", "tpu_optimized_url", "ascend_state", "ascend_at",
+                     "ascend_url", "tpu_author_label", "within_window", "decided", "arch_note"]
 RELEASE_COLUMNS = ["release_id", "model", "lab", "hf_repo", "architecture", "new_arch", "t0_utc", "t0_note",
                    "first_seen_by_tracker", "source"]
 
@@ -31,7 +38,19 @@ def _days(h):
 
 
 # ---------------------------------------------------------------- data files
-def write_data_files(releases, events, summary):
+def _kind_cols(ev):
+    out = {}
+    for k in ("runs", "optimized"):
+        kk = (ev.get("kinds") or {}).get(k) or {}
+        out[k + "_status"] = kk.get("status") or ("" if ev["platform"] != "TPU" else "none")
+        out[k + "_url"] = kk.get("url") or ""
+        out[k + "_at"] = kk.get("event_at") or ""
+        out[k + "_relative_gap_h"] = "" if kk.get("relative_gap_h") is None else kk["relative_gap_h"]
+        out[k + "_author_label"] = kk.get("author_label") or ""
+    return out
+
+
+def write_data_files(releases, events, summary, scorecard=None):
     d = os.path.join(DOCS, "data")
     os.makedirs(d, exist_ok=True)
     rel = {r["release_id"]: r for r in releases}
@@ -47,7 +66,8 @@ def write_data_files(releases, events, summary):
                             gap_days="" if ev["gap_h"] is None else _days(ev["gap_h"]),
                             relative_gap_h="" if ev.get("relative_gap_h") is None else ev["relative_gap_h"],
                             relative_gap_days="" if ev.get("relative_gap_h") is None else _days(ev["relative_gap_h"]),
-                            upper_bound=ev["upper_bound"], issue=ev["issue"] or ""))
+                            upper_bound=ev["upper_bound"], issue=ev["issue"] or "", author_label=ev.get("author_label") or "",
+                            note=ev.get("note") or "", **_kind_cols(ev)))
     with open(os.path.join(d, "releases.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=RELEASE_COLUMNS, extrasaction="ignore")
         w.writeheader()
@@ -56,11 +76,28 @@ def write_data_files(releases, events, summary):
     with open(os.path.join(d, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1, ensure_ascii=False)
         f.write("\n")
+    if scorecard is not None:
+        with open(os.path.join(d, "scorecard.json"), "w", encoding="utf-8") as f:
+            json.dump(scorecard, f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        with open(os.path.join(d, "scorecard.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=SCORECARD_COLUMNS)
+            w.writeheader()
+            for x in scorecard["rows"]:
+                row = dict(release_id=x["release_id"], model=x["model"], lab=x["lab"], t0_utc=x["t0_utc"],
+                           architecture=x["architecture"], tpu_author_label=x["tpu_author_label"],
+                           within_window=x["within_window"], decided=x["decided"], arch_note=x.get("arch_note") or "")
+                for k in ("cuda", "tpu", "tpu_runs", "tpu_optimized", "ascend"):
+                    row[k + "_state"], row[k + "_at"], row[k + "_url"] = x[k]["state"], x[k]["date"] or "", x[k]["url"] or ""
+                w.writerow(row)
+    for name in ("coverage_index",):
+        for ext in (".json", ".csv"):
+            src = os.path.join(store.DATA, name + ext)
+            if os.path.exists(src):
+                shutil.copyfile(src, os.path.join(d, name + ext))
     sd = os.path.join(d, "snapshots")
-    os.makedirs(sd, exist_ok=True)
     if os.path.isdir(SNAP):
-        for fn in os.listdir(SNAP):
-            shutil.copyfile(os.path.join(SNAP, fn), os.path.join(sd, fn))
+        shutil.copytree(SNAP, sd, dirs_exist_ok=True)
 
 
 # ---------------------------------------------------------------- charts (inline SVG)
@@ -201,12 +238,14 @@ h1{{font-size:1.5rem;margin:.2em 0}} h2{{font-size:1.1rem;margin-top:1.6em}}
 .headline{{display:flex;gap:28px;flex-wrap:wrap;margin:12px 0}} .big{{font-size:2rem;font-weight:600}}
 .asof{{color:#555;font-size:.85rem}} .legend{{font-size:.85rem;color:#444;margin:4px 0}}
 table{{border-collapse:collapse;width:100%;font-size:.85rem}} th,td{{border-bottom:1px solid #e5e5e5;padding:4px 6px;text-align:left;vertical-align:top}}
-td.ok{{color:#2e7d32}} td.none{{color:#888}} small{{color:#777}} .note{{font-size:.85rem;color:#444}}
+td.ok{{color:#2e7d32}} td.none{{color:#888}} small{{color:#777}} .note{{font-size:.85rem;color:#444}} .muted{{color:#888}}
 @media (max-width:520px){{.big{{font-size:1.5rem}} table{{font-size:.75rem}}}}
 """
 
 METHOD = """<div class="note">
-<p><b>Scope.</b> Measures first platform-specific support; models may run earlier via shared model code (vllm-ascend, ROCm/HIP, vLLM torch_xla TPU), which this method cannot detect. Upstream vLLM/SGLang only (plus vllm-ascend, tpu-inference, sglang-jax). Vendor forks, Docker images and untagged feature branches are excluded.</p>
+<p><b>Scope.</b> Measures first platform-specific support; models may run earlier via shared model code (vllm-ascend, ROCm/HIP, vLLM torch_xla TPU), which this method cannot detect. Upstream vLLM/SGLang (plus vllm-ascend, tpu-inference, sglang-jax) and, from 2026-11-07, the TorchTPU engines (vllm-torchtpu, sglang-torchtpu) and torch_tpu. In those three only commits not reachable from the upstream parent count, nothing is dated before 2026-10-20, and upstream sync commits are excluded. Other vendor forks, Docker images and untagged feature branches are excluded.</p>
+<p><b>Event kinds (TPU).</b> Besides the first TPU-specific event (unchanged, so the frozen series stays comparable), two reviewer-labelled kinds have their own date and link: <i>runs</i> (the model loads and serves on TPU on main or a tagged release: an enabling PR, a supported-models doc entry, or a CI/validation pass) and <i>optimized</i> (model-specific TPU kernels or layers merged).</p>
+<p><b>New releases</b> are detected by the first appearance of a new <code>architectures</code> class with weights (T0 on or after 2026-10-20), whatever the repo creation date.</p>
 <p><b>Definitions.</b> Gap = support time − T0, in hours. Relative gap = platform gap − CUDA gap for the same release (does not depend on T0). Support time = merge of the first PR that enables the model for that platform, verified by a human reviewer; reused architectures: the PR that first enables the shared architecture counts. Dating rule: the earlier of (merge to main) or (the first tagged release containing the commit). T0 = max(HF repo creation, first weight commit); Kimi K2.5 uses its first public evidence (2026-01-27T06:31:35Z). Upper bound (hollow): an earlier model-specific fix or test shows the model ran on that platform before this date.</p>
 <p><b>ROCm is excluded:</b> it mostly runs shared model code through HIP, and most hand-checked ROCm deciding events were wrong or only upper bounds.</p>
 <p>Verified events only; new architectures only. Candidates are found automatically and verified by hand in this repo's issues.</p>
@@ -233,11 +272,136 @@ def reliability(rel):
 <p class="note"><b>Exact PR flagged:</b> the verified PR was a candidate. <b>Later PR instead:</b> it was not, but a later PR in the same cell was, so a reviewer would record a too-late date unless they look back. <b>Precision, all flagged:</b> share of all candidates in all cells that are the verified PR (most cells get many follow-up PRs after support lands). <b>Precision, reviewer view:</b> the same share counting only candidates a reviewer sees up to and including the verified PR, since review stops there. Full report: <a href="{REPO_URL}/blob/main/{e(rel['report'])}">{e(rel['report'])}</a>.</p>"""
 
 
-def build(releases, events, summary, now=None):
+def _d10(x):
+    return x[:10] if x else ""
+
+
+def tpu_authors_table(releases, events):
+    """Verified TPU events with their author label (frozen first-platform-specific event, plus the two kinds)."""
+    rel = {r["release_id"]: r for r in releases}
+    rows = []
+    for ev in sorted((x for x in events if x["platform"] == "TPU" and rel[x["release_id"]]["new_arch"]),
+                     key=lambda x: rel[x["release_id"]]["t0_utc"]):
+        r = rel[ev["release_id"]]
+        kinds = ev.get("kinds") or {}
+        cells = []
+        for k in ("runs", "optimized"):
+            kk = kinds.get(k) or {}
+            cells.append(f'<a href="{e(kk["url"])}">{_d10(kk["event_at"])}</a>' if kk.get("status") == "verified" else "—")
+        if ev["status"] == "verified":
+            first = f'<a href="{e(ev["url"])}">{_d10(ev["event_at"])}</a> ({_days(ev.get("relative_gap_h"))} d)'
+        else:
+            first = '<span class="muted">none verified</span>'
+        rows.append(f"<tr><td>{e(r['model'])}</td><td>{e(r['lab'])}</td><td>{first}</td>"
+                    f"<td>{e(ev.get('author_label') or '—')}</td><td>{cells[0]}</td><td>{cells[1]}</td></tr>")
+    return ('<table><thead><tr><th>Release</th><th>Lab</th><th>First TPU-specific (days behind CUDA)</th>'
+            '<th>TPU author label</th><th>TPU runs</th><th>TPU optimized</th></tr></thead><tbody>' + "".join(rows) +
+            '</tbody></table><p class="note">Author label: Google / model lab / Inferact / RadixArk / other / unknown, from '
+            'commit email domain, public GitHub org, or a profile that states the employer only. Names and acknowledgments '
+            'never set a label.</p>')
+
+
+def scorecard_view(card):
+    if not card:
+        return "<p>No scorecard.</p>"
+
+    def c(x):
+        if x["state"] == "verified":
+            return f'<a href="{e(x["url"])}">{_d10(x["date"])}</a>'
+        if x["state"] == "provisional":
+            return f'<a href="{e(x["url"])}">{_d10(x["date"])}</a>*'
+        return '<span class="muted">none</span>'
+    rows = []
+    for x in card["rows"]:
+        w = x["within_window"] + ("" if x["decided"] else ("*" if x["provisional"] else ""))
+        note = f'<br><small>{e(x["arch_note"])}</small>' if x.get("arch_note") else ""
+        rows.append(f"<tr><td>{e(x['model'])}<br><small>{e(x['lab'])} · T0 {_d10(x['t0_utc'])}</small>{note}</td>"
+                    f"<td>{c(x['cuda'])}</td><td>{c(x['tpu_runs'])}</td><td>{c(x['tpu_optimized'])}</td>"
+                    f"<td>{c(x['ascend'])}</td><td>{e(x['tpu_author_label'])}</td><td>{e(w)}</td></tr>")
+    st = {"open": "open", "held": "held", "broken": "broken"}[card["prediction_status"]]
+    head = (f'<p class="note"><b>Prediction:</b> “{e(card["prediction"])}.” Counted so far: {card["counted"]} of 5; decided '
+            f'{card["decided"]}; within {card["window_days"]} days (decided): {card["within_decided"]}; provisional within: '
+            f'{card["within_provisional"]}. Status: <b>{st}</b>.</p>')
+    return (head + '<table><thead><tr><th>Release (non-Google, new architecture, since ' + e(_d10(card["since"])) +
+            ')</th><th>CUDA</th><th>TPU runs</th><th>TPU optimized</th><th>Ascend</th><th>TPU author</th>'
+            f'<th>TPU within {card["window_days"]} d of CUDA</th></tr></thead><tbody>' + "".join(rows) +
+            f'</tbody></table><p class="note">{e(card["note"])} “Within” uses the first TPU-specific event (frozen '
+            'definition).</p>')
+
+
+def chart_coverage(cov, width=720):
+    """Weekly demand-weighted coverage, TPU and Ascend lines on a time axis (lines break across gaps in the archived
+    data, which are shaded), TorchTPU launch marker, per-week hover tooltips."""
+    if not cov or not cov.get("weeks"):
+        return "<p>No coverage index yet.</p>"
+    W = cov["weeks"]
+    ts = [datetime.strptime(w["week"], "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp() for w in W]
+    left, right, top, bottom, h = 46, 96, 16, 40, 300
+    t0, t1 = ts[0], ts[-1]
+    x = lambda t: left + (t - t0) / max(t1 - t0, 1) * (width - left - right)
+    y = lambda v: top + (1 - v) * (h - top - bottom)
+    s = [f'<svg viewBox="0 0 {width} {h}" width="100%" role="img" aria-label="Share of open-model token demand '
+         f'servable on TPU and Ascend, weekly" style="font-family:{FONT};font-size:12px">']
+    for v in (0, .25, .5, .75, 1):
+        s.append(f'<line x1="{left}" y1="{y(v):.1f}" x2="{width - right}" y2="{y(v):.1f}" stroke="#eee"/>'
+                 f'<text x="{left - 6}" y="{y(v) + 4:.1f}" text-anchor="end" fill="#555">{int(v * 100)}%</text>')
+    m = datetime.fromtimestamp(t0, timezone.utc).replace(day=1)
+    while m.timestamp() <= t1:
+        if m.timestamp() >= t0 and m.month in (1, 4, 7, 10):
+            s.append(f'<text x="{x(m.timestamp()):.1f}" y="{h - bottom + 16}" text-anchor="middle" fill="#555">{m:%b %Y}</text>')
+        m = datetime(m.year + (m.month // 12), m.month % 12 + 1, 1, tzinfo=timezone.utc)
+    segs, cur, gaps = [], [0], []
+    for i in range(1, len(W)):
+        if ts[i] - ts[i - 1] > 14 * 86400:
+            segs.append(cur)
+            cur = []
+            gx0, gx1 = x(ts[i - 1]), x(ts[i])
+            s.append(f'<rect x="{gx0:.1f}" y="{top}" width="{gx1 - gx0:.1f}" height="{h - top - bottom}" fill="#f4f4f4"/>')
+            gaps.append((gx0, gx1))
+        cur.append(i)
+    segs.append(cur)
+    if gaps:  # one label over the span of adjacent gaps
+        g0, g1 = gaps[0][0], max(b for _, b in gaps if _ - gaps[0][1] < 150 or _ == gaps[0][0])
+        s.append(f'<text x="{(g0 + g1) / 2:.1f}" y="{h - bottom - 6}" text-anchor="middle" fill="#777">gap in archived rankings</text>')
+    mk = cov.get("launch_marker")
+    if mk:
+        mt = datetime.strptime(mk, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
+        if t0 <= mt <= t1:
+            s.append(f'<line x1="{x(mt):.1f}" y1="{top}" x2="{x(mt):.1f}" y2="{h - bottom}" stroke="#777" stroke-dasharray="4,3"/>'
+                     f'<text x="{x(mt) - 4:.1f}" y="{top + 10}" text-anchor="end" fill="#444">TorchTPU launch ({e(mk)})</text>')
+    for key, plat in (("tpu", "TPU"), ("ascend", "Ascend")):
+        for seg in segs:
+            pts = [(x(ts[i]), y(W[i][key])) for i in seg if W[i].get(key) is not None]
+            if len(pts) == 1:
+                s.append(f'<circle cx="{pts[0][0]:.1f}" cy="{pts[0][1]:.1f}" r="4" fill="{COL[plat]}"/>')
+            elif pts:
+                s.append(f'<polyline fill="none" stroke="{COL[plat]}" stroke-width="2" points="' +
+                         " ".join(f"{a:.1f},{b:.1f}" for a, b in pts) + '"/>')
+        s.append(f'<text x="{x(t1) + 6:.1f}" y="{y(W[-1][key]) + 4:.1f}" fill="#222">{plat} {W[-1][key] * 100:.0f}%</text>')
+    for i, wk in enumerate(W):  # hover targets
+        lo = x((ts[i - 1] + ts[i]) / 2) if i and ts[i] - ts[i - 1] <= 14 * 86400 else x(ts[i]) - 6
+        hi = x((ts[i] + ts[i + 1]) / 2) if i + 1 < len(W) and ts[i + 1] - ts[i] <= 14 * 86400 else x(ts[i]) + 6
+        tip = (f'Week ending {wk["week"]}: TPU {wk["tpu"] * 100:.1f}%, Ascend {wk["ascend"] * 100:.1f}% of mapped open-weight '
+               f'tokens in the top {wk.get("top_n")}; TPU without TorchTPU engines {(wk.get("tpu_without_torchtpu") or 0) * 100:.1f}%')
+        s.append(f'<rect x="{lo:.1f}" y="{top}" width="{max(hi - lo, 2):.1f}" height="{h - top - bottom}" fill="transparent">'
+                 f'<title>{e(tip)}</title></rect>')
+    s.append("</svg>")
+    legend = (f'<div class="legend"><span style="color:{COL["TPU"]}">━</span> TPU &nbsp; '
+              f'<span style="color:{COL["Ascend"]}">━</span> Ascend &nbsp; dashed = TorchTPU launch &nbsp; top-20 basis</div>')
+    cav = "".join(f"<li>{e(c)}</li>" for c in cov.get("caveats", []))
+    lastw = W[-1]
+    sub = (f'<p class="note">Latest week (ending {e(lastw["week"])}): TPU {lastw["tpu"] * 100:.1f}% (without the TorchTPU '
+           f'engines {(lastw.get("tpu_without_torchtpu") or 0) * 100:.1f}%; excluding Google models '
+           f'{(lastw.get("tpu_ex_google") or 0) * 100:.1f}%; Chinese-lab models {(lastw.get("tpu_chinese") or 0) * 100:.1f}%), '
+           f'Ascend {lastw["ascend"] * 100:.1f}%. Data: <a href="data/coverage_index.csv">coverage_index.csv</a>.</p>')
+    return legend + "".join(s) + sub + f'<ul class="note">{cav}</ul>'
+
+
+def build(releases, events, summary, now=None, scorecard=None, coverage=None):
     now = now or datetime.now(timezone.utc)
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
-    write_data_files(releases, events, summary)
+    write_data_files(releases, events, summary, scorecard)
     asof = f'<p class="asof">As of {e(summary["last_updated"])} UTC · verified events only · new architectures</p>'
     c1, c2 = chart_relative(releases, events), chart_tpu_trend(releases, events, summary)
     tbl, pend = status_table(releases, events, now), pending_list(releases, events)
@@ -248,6 +412,9 @@ def build(releases, events, summary, now=None):
 <h2>Days behind CUDA, per release</h2><p class="note">Oldest release at top. One dot per platform.</p>{c1}
 <h2>Days to first TPU-specific support, by release date</h2>{c2}
 <h2>Open releases</h2>{tbl}
+<h2>TPU events and authors</h2>{tpu_authors_table(releases, events)}
+<h2>Scorecard: non-Google new architectures since {e(_d10((scorecard or {}).get("since")))}</h2>{scorecard_view(scorecard)}
+<h2>Demand-weighted coverage</h2><p class="note">Share of open-weight OpenRouter token demand (top 50, mapped models) whose architecture a TPU or Ascend engine could run upstream that week.</p>{chart_coverage(coverage)}
 <h2>Pending candidates</h2>{pend}
 <h2>Method</h2>{METHOD}
 <h2>How reliable is this tracker?</h2>{reliability(store.load("reliability", None))}
@@ -261,6 +428,9 @@ def build(releases, events, summary, now=None):
 <section data-view="chart1"><h2>Days behind CUDA, per release</h2>{c1}</section>
 <section data-view="chart2"><h2>Days to first TPU-specific support</h2>{c2}</section>
 <section data-view="table"><h2>Open releases</h2>{tbl}</section>
+<section data-view="authors"><h2>TPU events and authors</h2>{tpu_authors_table(releases, events)}</section>
+<section data-view="scorecard"><h2>Scorecard</h2>{scorecard_view(scorecard)}</section>
+<section data-view="coverage"><h2>Share of open-model token demand servable on TPU / Ascend</h2>{chart_coverage(coverage)}</section>
 <section data-view="always">{asof}<p class="note">Source: <a href="{REPO_URL}" target="_blank" rel="noopener">tpu-support-tracker</a></p></section>
 <script>
 (function(){{var v=new URLSearchParams(location.search).get('view');

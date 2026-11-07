@@ -3,7 +3,7 @@ from .core import median, parse_ts, spearman_bootstrap_ci
 
 SCOPE = ("Measures first platform-specific support; models may run earlier via shared model code "
          "(vllm-ascend, ROCm/HIP, vLLM torch_xla TPU), which this method cannot detect.")
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def _r(x, d=1):

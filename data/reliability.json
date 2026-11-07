@@ -8,7 +8,7 @@
  },
  "variant": "+B3+B4",
  "in_sample": true,
- "report": "tests/backtest_report_rules.md",
+ "report": "tests/backtest_report_v3.md",
  "platforms": {
   "CUDA": {
    "verified": 13,
@@ -29,7 +29,7 @@
    "exact": 9,
    "later": 1,
    "miss": 0,
-   "flagged": 161,
+   "flagged": 220,
    "flagged_true": 9,
    "reviewer_view": 26,
    "reviewer_view_true": 9,
@@ -52,5 +52,10 @@
    "before_median": 0.5,
    "before_max": 6
   }
- }
+ },
+ "repos_added_2026_11_07": [
+  "vllm-project/vllm-torchtpu",
+  "sgl-project/sglang-torchtpu",
+  "google-pytorch/torch_tpu"
+ ]
 }

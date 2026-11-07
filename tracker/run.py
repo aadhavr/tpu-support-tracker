@@ -12,6 +12,7 @@ from . import pipeline, site, store
 from .clients import HF, GitHub
 from .core import iso, parse_ts
 from .summary import build_summary
+from .scorecard import build_scorecard
 
 ROOT = store.ROOT
 
@@ -42,6 +43,9 @@ def main(argv=None):
         pipeline.discover_releases(HF(), cfg, releases, known, events, today, log)
         # 2. candidates (+ issues)
         found = pipeline.scan_candidates(gh, cfg, releases, events, since, log)
+        # backlog: candidates without an issue (pre-checked backfill candidates, or earlier failed openings)
+        listed = {id(c) for _, _, c in found}
+        found += [x for x in pipeline.backlog_candidates(releases, events) if id(x[2]) not in listed]
         pipeline.open_candidate_issues(gh, found)
         # 4. signals
         pipeline.signals(gh, cfg, releases, events, state, log)
@@ -50,6 +54,9 @@ def main(argv=None):
     summary = build_summary(releases, events, as_of=iso(start), threshold_days=cfg["threshold_days"],
                             also_days=cfg["also_report_days"])
     log("summary: " + json.dumps({k: summary[k] for k in ("tpu_minus_cuda", "ascend_minus_cuda", "tpu_trend")}))
+    card = build_scorecard(releases, events, cfg, start)
+    log(f"scorecard: {card['counted']} counted, {card['decided']} decided, {card['within_decided']} within "
+        f"{card['window_days']} d; prediction {card['prediction_status']}")
     if a.dry_run:
         log("[dry-run] not writing data/ or docs/")
         return 0
@@ -61,7 +68,9 @@ def main(argv=None):
     store.save("events", events)
     store.save("known_architectures", sorted(known))
     store.save("state", state)
-    site.build(releases, events, summary, now=start)
+    store.save("scorecard", card)
+    store.write_dated("scorecard", today, card)
+    site.build(releases, events, summary, now=start, scorecard=card, coverage=store.load("coverage_index", None))
     log("site rebuilt")
     return 0
 

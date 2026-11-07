@@ -11,7 +11,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R01",
@@ -25,7 +26,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R01",
@@ -39,7 +73,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R02",
@@ -53,7 +88,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R02",
@@ -67,7 +103,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R02",
@@ -81,7 +150,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R03",
@@ -95,7 +165,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R03",
@@ -109,7 +180,40 @@
   "relative_gap_h": 1724.5,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R03",
@@ -123,7 +227,8 @@
   "relative_gap_h": -70.0,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R04",
@@ -137,12 +242,13 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R04",
   "platform": "TPU",
-  "status": "none",
+  "status": "candidate",
   "url": null,
   "repo": null,
   "event_at": null,
@@ -151,7 +257,76 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [
+   {
+    "repo": "sgl-project/sglang-torchtpu",
+    "pr": 1741,
+    "url": "https://github.com/sgl-project/sglang-torchtpu/pull/1741",
+    "sha": "d43bf98191a83e96e8aada882a7c6a0972e7fea1",
+    "merged_at": "2026-11-06T00:30:52Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 2,
+    "files": [
+     "sglang_tpu/.../deepseek_v41/index_selection/*",
+     "test/registered/tpu/unit/test_dsv41_fp8_selection.py"
+    ],
+    "matched": "deepseek_v41 (path)",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [
+     "optimized"
+    ],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v2/summary.md claim f (assistant check): DSV4.1-specific TPU indexer kernels; does not enable the model (no runs evidence)",
+    "author_label": "other (primatrix.ai)",
+    "authors": [
+     {
+      "role": "commit author",
+      "login": null,
+      "name": "Brian",
+      "email_domain": "primatrix.ai",
+      "label": "other (primatrix.ai)",
+      "evidence": "email domain primatrix.ai"
+     }
+    ]
+   }
+  ],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": "Out of scope: a full DSV4.1 model exists only in vllm-torchtpu tag xonboard/dsv41-flash/v2 (an onboarding tag, not a release)."
  },
  {
   "release_id": "R04",
@@ -165,7 +340,8 @@
   "relative_gap_h": 257.3,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R05",
@@ -179,7 +355,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R05",
@@ -193,7 +370,40 @@
   "relative_gap_h": 3183.4,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "unknown",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R05",
@@ -207,7 +417,8 @@
   "relative_gap_h": 523.4,
   "upper_bound": true,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R06",
@@ -221,7 +432,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R06",
@@ -235,7 +447,40 @@
   "relative_gap_h": 1070.0,
   "upper_bound": true,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R06",
@@ -249,7 +494,8 @@
   "relative_gap_h": 66.2,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R07",
@@ -263,7 +509,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R07",
@@ -277,7 +524,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R07",
@@ -291,7 +571,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R08",
@@ -305,7 +586,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R08",
@@ -319,7 +601,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R08",
@@ -333,7 +648,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R09",
@@ -347,7 +663,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R09",
@@ -361,7 +678,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R09",
@@ -375,7 +725,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R10",
@@ -389,7 +740,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R10",
@@ -403,7 +755,40 @@
   "relative_gap_h": 3391.2,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R10",
@@ -417,7 +802,8 @@
   "relative_gap_h": 699.9,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R11",
@@ -431,7 +817,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R11",
@@ -445,7 +832,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R11",
@@ -459,7 +879,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R12",
@@ -473,12 +894,13 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R12",
   "platform": "TPU",
-  "status": "none",
+  "status": "candidate",
   "url": null,
   "repo": null,
   "event_at": null,
@@ -487,7 +909,70 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [
+   {
+    "repo": "sgl-project/sglang-torchtpu",
+    "pr": null,
+    "url": "https://github.com/sgl-project/sglang-torchtpu/tree/9a6eef1c8b560375a427e4ea3265c21474be6a49",
+    "sha": "9a6eef1c8b560375a427e4ea3265c21474be6a49",
+    "merged_at": "2026-10-20T17:47:08Z",
+    "dating_basis": "public launch commit (scope floor 2026-10-20; earlier fork history not counted)",
+    "on_default_branch": true,
+    "files_changed": 3,
+    "files": [
+     "sglang_tpu/kimi_k3/",
+     "sglang_tpu/hooks/kda_weights.py",
+     "sglang_tpu/attention_kda_pallas.py"
+    ],
+    "matched": "Kimi-K3 (validated-models table at launch)",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [
+     "runs",
+     "optimized"
+    ],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/torchtpu_models.csv (analysis D, assistant check): Kimi-K3 validated (CI) at the launch commit with custom TPU code; dated at the 2026-10-20 scope floor; upper bound",
+    "author_label": null,
+    "authors": [],
+    "upper_bound_hint": true
+   }
+  ],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R12",
@@ -501,7 +986,8 @@
   "relative_gap_h": 686.7,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R13",
@@ -515,7 +1001,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R13",
@@ -529,7 +1016,40 @@
   "relative_gap_h": 6862.4,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R13",
@@ -543,7 +1063,8 @@
   "relative_gap_h": 1082.7,
   "upper_bound": true,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R14",
@@ -557,7 +1078,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R14",
@@ -571,7 +1093,40 @@
   "relative_gap_h": 2290.7,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R14",
@@ -585,7 +1140,8 @@
   "relative_gap_h": 52.8,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R15",
@@ -599,7 +1155,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R15",
@@ -613,7 +1170,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R15",
@@ -627,7 +1217,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R16",
@@ -641,7 +1232,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R16",
@@ -655,7 +1247,40 @@
   "relative_gap_h": 5266.7,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google + other (primatrix.ai)",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R16",
@@ -669,7 +1294,8 @@
   "relative_gap_h": 3239.2,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R17",
@@ -683,7 +1309,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R17",
@@ -697,7 +1324,40 @@
   "relative_gap_h": 2567.2,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R17",
@@ -711,7 +1371,8 @@
   "relative_gap_h": 1046.9,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R19",
@@ -725,7 +1386,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R19",
@@ -739,7 +1401,40 @@
   "relative_gap_h": 1991.1,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R19",
@@ -753,7 +1448,8 @@
   "relative_gap_h": 3983.5,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R21",
@@ -767,7 +1463,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R21",
@@ -781,7 +1478,40 @@
   "relative_gap_h": 24.5,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": "Google",
+  "authors": [],
+  "author_context": [],
+  "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
+  "note": null
  },
  {
   "release_id": "R21",
@@ -795,7 +1525,8 @@
   "relative_gap_h": 1689.6,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R22",
@@ -809,7 +1540,8 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
  },
  {
   "release_id": "R22",
@@ -823,7 +1555,40 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
  },
  {
   "release_id": "R22",
@@ -837,6 +1602,248 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": []
+  "candidates": [],
+  "note": null
+ },
+ {
+  "release_id": "T001",
+  "platform": "CUDA",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "note": "Out of scope: Docker images and docs recipes only (vllm#64527); no model code on main."
+ },
+ {
+  "release_id": "T001",
+  "platform": "TPU",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": null
+ },
+ {
+  "release_id": "T001",
+  "platform": "Ascend",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "note": null
+ },
+ {
+  "release_id": "T002",
+  "platform": "CUDA",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "sgl-project/sglang",
+    "pr": 48415,
+    "url": "https://github.com/sgl-project/sglang/pull/48415",
+    "sha": "61a3c7f2a45f6cfd5fdcec90fd5019d2334c2f0e",
+    "merged_at": "2026-11-04T18:27:25Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 1,
+    "files": [
+     "python/sglang/srt/models/kimi_k3.py"
+    ],
+    "matched": "KimiK31ForConditionalGeneration",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v3/k31_handcheck.md (round 6, assistant check; not reviewer-labelled)",
+    "author_label": "unknown",
+    "authors": [
+     {
+      "role": "PR author",
+      "login": "sglang-bot",
+      "name": null,
+      "email_domain": "gmail.com",
+      "label": "unknown",
+      "evidence": "bot account (no human author)"
+     }
+    ]
+   }
+  ],
+  "note": null
+ },
+ {
+  "release_id": "T002",
+  "platform": "TPU",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "sgl-project/sglang-torchtpu",
+    "pr": 1943,
+    "url": "https://github.com/sgl-project/sglang-torchtpu/pull/1943",
+    "sha": "76958c608aca84c787b4962b4870bf18aa2da9ed",
+    "merged_at": "2026-11-05T02:58:02Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 6,
+    "files": [
+     "sglang_tpu/tpu_platform.py",
+     "sglang_tpu/attention/pallas/dsa_key_store.py",
+     "sglang_tpu/attention/pallas/dsa_select_bits.py",
+     "sglang_tpu/attention/pallas/mla_sparse_qblock_tokens.py",
+     "sglang_tpu/k3_megakernel/kernel/stages/dsa.py",
+     "test/registered/unit/test_tpu_kimi_k3_1_server.py"
+    ],
+    "matched": "KimiK31ForConditionalGeneration",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [
+     "optimized",
+     "runs"
+    ],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v3/k31_handcheck.md (round 6, assistant check; not reviewer-labelled): enables K3.1 (runs: server test + CI pass) and adds K3.1 Pallas kernels (optimized)",
+    "author_label": "unknown",
+    "authors": [
+     {
+      "role": "PR author",
+      "login": "niehen6174",
+      "name": null,
+      "email_domain": null,
+      "label": "unknown",
+      "evidence": "no rule applies: no public org; profile states no employer"
+     },
+     {
+      "role": "commit author",
+      "login": "niehen6174",
+      "name": "niehen6174",
+      "email_domain": "qq.com",
+      "label": "unknown",
+      "evidence": "email domain qq.com is generic"
+     }
+    ]
+   }
+  ],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [
+   "niehen6174 also commits as 42087078+niehen6174@users.noreply.github.com ('WenhaoZhang'); trailers use gmail.com addresses",
+   "a 'leowhzhang' commit with a radixark.ai email resolves to a different GitHub account (wenhaozhang-netizen): no link",
+   "LMSYS TorchTPU blog acknowledgments list 'Wenhao Zhang' under RadixArk (section added 2026-10-21): name match only",
+   "sglang#48415 was merged by ispobock (profile: RadixArk); mergers are not authors"
+  ],
+  "author_source": null,
+  "note": null
+ },
+ {
+  "release_id": "T002",
+  "platform": "Ascend",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "note": "Out of scope: vllm-ascend#20988 (2026-11-04T16:09:19Z) is a deployment guide using Docker images; vLLM-Ascend v0.30.0 has no K3.1 code."
  }
 ]

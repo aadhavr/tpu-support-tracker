@@ -1,0 +1,96 @@
+{
+ "as_of": "2026-11-07T20:41:25Z",
+ "since": "2026-10-20T00:00:00Z",
+ "window_days": 14,
+ "prediction": "of the next five, at most two within 14 days",
+ "counted": 2,
+ "decided": 0,
+ "within_decided": 0,
+ "within_provisional": 1,
+ "prediction_status": "open",
+ "rows": [
+  {
+   "release_id": "T001",
+   "model": "Mistral Large 4",
+   "lab": "Mistral",
+   "hf_repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "t0_utc": "2026-10-29T14:11:16Z",
+   "architecture": "MistralLarge4ForConditionalGeneration",
+   "arch_note": null,
+   "cuda": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_runs": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "tpu_optimized": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "ascend": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_author_label": "—",
+   "within_window": "pending (no CUDA event)",
+   "decided": false,
+   "provisional": false
+  },
+  {
+   "release_id": "T002",
+   "model": "Kimi K3.1",
+   "lab": "Moonshot",
+   "hf_repo": "moonshotai/Kimi-K3.1-Pro",
+   "t0_utc": "2026-11-02T04:13:51Z",
+   "architecture": "KimiK31ForConditionalGeneration",
+   "arch_note": "New `architectures` class, but engines implement it as Kimi K3 + a DSA indexer (SGLang: empty subclass; vLLM registry maps it to the K3 class). Reused under the frozen GLM-5.3 / Qwen 3.8 precedent.",
+   "cuda": {
+    "state": "provisional",
+    "date": "2026-11-04T18:27:25Z",
+    "url": "https://github.com/sgl-project/sglang/pull/48415",
+    "gap_h": null
+   },
+   "tpu": {
+    "state": "provisional",
+    "date": "2026-11-05T02:58:02Z",
+    "url": "https://github.com/sgl-project/sglang-torchtpu/pull/1943",
+    "gap_h": null
+   },
+   "tpu_runs": {
+    "state": "provisional",
+    "date": "2026-11-05T02:58:02Z",
+    "url": "https://github.com/sgl-project/sglang-torchtpu/pull/1943"
+   },
+   "tpu_optimized": {
+    "state": "provisional",
+    "date": "2026-11-05T02:58:02Z",
+    "url": "https://github.com/sgl-project/sglang-torchtpu/pull/1943"
+   },
+   "ascend": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_author_label": "unknown*",
+   "within_window": "yes",
+   "decided": false,
+   "provisional": true
+  }
+ ],
+ "note": "Decided = CUDA and TPU cells reviewer-verified (or TPU still absent after the window). * = pre-checked candidate awaiting a reviewer label; not counted."
+}

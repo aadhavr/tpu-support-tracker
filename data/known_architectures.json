@@ -7,10 +7,12 @@
  "GlmMoeDsaForCausalLM",
  "GptOssForCausalLM",
  "KimiK25ForConditionalGeneration",
+ "KimiK31ForConditionalGeneration",
  "KimiK3ForConditionalGeneration",
  "MiniMaxM2ForCausalLM",
  "MiniMaxM3SparseForConditionalGeneration",
  "MistralLarge3ForCausalLM",
+ "MistralLarge4ForConditionalGeneration",
  "Qwen3MoeForCausalLM",
  "Qwen3_5MoeForCausalLM",
  "Qwen3_5MoeForConditionalGeneration"

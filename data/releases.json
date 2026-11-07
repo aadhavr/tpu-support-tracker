@@ -298,5 +298,39 @@
   "first_seen_by_tracker": "2026-11-05",
   "source": "frozen seed 2026-11-05",
   "model_type": null
+ },
+ {
+  "release_id": "T001",
+  "model": "Mistral Large 4",
+  "lab": "Mistral",
+  "hf_repo": "mistralai/Mistral-Large-4-1T-A52B",
+  "architecture": "MistralLarge4ForConditionalGeneration",
+  "model_type": "mistral_large4",
+  "new_arch": true,
+  "t0_utc": "2026-10-29T14:11:16Z",
+  "t0_note": "max(HF repo creation 2026-09-30T18:35:13Z, first weight-file commit)",
+  "hf_created": "2026-09-30T18:35:13Z",
+  "first_weight_commit": "2026-10-29T14:11:16Z",
+  "first_seen_by_tracker": "2026-11-07",
+  "weight_gb": 1060.6,
+  "source": "backfill 2026-11-07 (missed by the old created-since window)",
+  "note": "Support so far only in Docker images and docs recipes (vllm#64527); none on main or in a tag as of 2026-11-07."
+ },
+ {
+  "release_id": "T002",
+  "model": "Kimi K3.1",
+  "lab": "Moonshot",
+  "hf_repo": "moonshotai/Kimi-K3.1-Pro",
+  "architecture": "KimiK31ForConditionalGeneration",
+  "model_type": "kimi_k31",
+  "new_arch": true,
+  "t0_utc": "2026-11-02T04:13:51Z",
+  "t0_note": "max(HF repo creation, first weight-file commit). T0 footnote: first public evidence 2026-11-04T15:33:58Z (sglang#48413), 59.3 h later; HF discussion #1 absent",
+  "hf_created": "2026-11-02T04:13:51Z",
+  "first_weight_commit": "2026-11-02T04:13:51Z",
+  "first_seen_by_tracker": "2026-11-07",
+  "weight_gb": 1561.3,
+  "source": "backfill 2026-11-07",
+  "arch_note": "New `architectures` class, but engines implement it as Kimi K3 + a DSA indexer (SGLang: empty subclass; vLLM registry maps it to the K3 class). Reused under the frozen GLM-5.3 / Qwen 3.8 precedent."
  }
 ]

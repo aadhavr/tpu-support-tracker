@@ -33,8 +33,10 @@ def _get_json(url, headers=None, retries=3):
 class HF:
     BASE = "https://huggingface.co"
 
-    def list_models(self, author, limit=100):
-        q = urllib.parse.urlencode(dict(author=author, sort="createdAt", direction=-1, limit=limit))
+    def list_models(self, author, limit=100, sort="createdAt"):
+        """Newest first by `sort` (createdAt or lastModified), with config (architectures, model_type) expanded."""
+        q = urllib.parse.urlencode([("author", author), ("sort", sort), ("direction", -1), ("limit", limit),
+                                    ("expand[]", "config"), ("expand[]", "createdAt"), ("expand[]", "lastModified")])
         data, _ = _get_json(f"{self.BASE}/api/models?{q}")
         return data
 
