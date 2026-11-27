@@ -8,7 +8,13 @@
   "google",
   "mistralai",
   "openai",
-  "meta-llama"
+  "meta-llama",
+  "meta-models",
+  "stepfun-ai",
+  "tencent",
+  "XiaomiMiMo",
+  "nvidia",
+  "baidu"
  ],
  "lab_names": {
   "deepseek-ai": "DeepSeek",
@@ -19,7 +25,13 @@
   "google": "Google",
   "mistralai": "Mistral",
   "openai": "OpenAI",
-  "meta-llama": "Meta"
+  "meta-llama": "Meta",
+  "meta-models": "Meta",
+  "stepfun-ai": "StepFun",
+  "tencent": "tencent",
+  "XiaomiMiMo": "XiaomiMiMo",
+  "nvidia": "nvidia",
+  "baidu": "baidu"
  },
  "min_weight_gb": 10,
  "discover_created_since": "2026-11-01T00:00:00Z",
@@ -112,5 +124,9 @@
    "vllm-project/vllm-ascend": "releases/"
   }
  },
- "max_tags": 100
+ "max_tags": 100,
+ "org_watch": {
+  "top_n": 50,
+  "note": "orgs of open-weight models seen in the OpenRouter ranking are added by tracker.orgwatch and logged in data/org_changes.json"
+ }
 }

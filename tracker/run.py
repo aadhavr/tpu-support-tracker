@@ -8,7 +8,7 @@ import json
 import os
 from datetime import timedelta
 
-from . import pipeline, site, store
+from . import orgwatch, pipeline, site, store
 from .clients import HF, GitHub
 from .core import iso, parse_ts
 from .summary import build_summary
@@ -37,6 +37,18 @@ def main(argv=None):
         if not a.dry_run and gh.repo:
             for name, (color, desc) in pipeline.LABELS.items():
                 gh.ensure_label(name, color, desc)
+        # 0. org watch: labs entering OpenRouter's top open-weight models (free ranking page + model list)
+        try:
+            from .clients import _get_json
+            import urllib.request
+            ormods = _get_json("https://openrouter.ai/api/v1/models")[0]["data"]
+            cdx = urllib.request.urlopen("https://web.archive.org/cdx/search/cdx?url=openrouter.ai/rankings&output=txt&fl=timestamp&filter=statuscode:200&limit=-1", timeout=60).read().decode().split()
+            html = urllib.request.urlopen(f"https://web.archive.org/web/{cdx[-1]}id_/https://openrouter.ai/rankings", timeout=90).read().decode("utf-8", "replace")
+            ch = orgwatch.update_orgs(cfg, orgwatch.ranked_slugs_from_html(html), ormods, today, log, cfg.get("org_watch", {}).get("top_n", 50), save=not a.dry_run)
+            if ch and not a.dry_run:
+                json.dump(cfg, open(os.path.join(ROOT, "config.json"), "w"), indent=1)
+        except Exception as e:  # noqa: BLE001 - never block the daily run
+            log(f"[orgwatch] skipped ({e})")
         # 3. verification first (labels set by reviewers since the last run)
         pipeline.apply_reviews(gh, releases, events, log)
         # 1. releases

@@ -1,0 +1,34 @@
+[
+ {
+  "date": "2026-11-27",
+  "action": "add_org",
+  "org": "tencent",
+  "evidence_slug": "tencent/hy4-20261104",
+  "rank_seen": 2,
+  "source": "openrouter ranking (top 20 visible)"
+ },
+ {
+  "date": "2026-11-27",
+  "action": "add_org",
+  "org": "XiaomiMiMo",
+  "evidence_slug": "xiaomi/mimo-v2.6-flash-20260921",
+  "rank_seen": 7,
+  "source": "openrouter ranking (top 20 visible)"
+ },
+ {
+  "date": "2026-11-27",
+  "action": "add_org",
+  "org": "nvidia",
+  "evidence_slug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+  "rank_seen": 8,
+  "source": "openrouter ranking (top 20 visible)"
+ },
+ {
+  "date": "2026-11-27",
+  "action": "add_org",
+  "org": "baidu",
+  "evidence_slug": "baidu/ernie-5.5-flash-preview-20261110",
+  "rank_seen": 9,
+  "source": "openrouter ranking (top 20 visible)"
+ }
+]

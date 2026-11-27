@@ -1,9 +1,9 @@
 {
- "as_of": "2026-11-07T20:41:25Z",
+ "as_of": "2026-11-27T02:44:49Z",
  "since": "2026-10-20T00:00:00Z",
  "window_days": 14,
  "prediction": "of the next five, at most two within 14 days",
- "counted": 2,
+ "counted": 5,
  "decided": 0,
  "within_decided": 0,
  "within_provisional": 1,
@@ -18,9 +18,9 @@
    "architecture": "MistralLarge4ForConditionalGeneration",
    "arch_note": null,
    "cuda": {
-    "state": "none",
-    "date": null,
-    "url": null,
+    "state": "provisional",
+    "date": "2026-11-13T15:05:05Z",
+    "url": "https://github.com/vllm-project/vllm/pull/64534",
     "gap_h": null
    },
    "tpu": {
@@ -46,9 +46,50 @@
     "gap_h": null
    },
    "tpu_author_label": "—",
-   "within_window": "pending (no CUDA event)",
+   "within_window": "pending",
    "decided": false,
    "provisional": false
+  },
+  {
+   "release_id": "T003",
+   "model": "ERNIE-5.5-Flash",
+   "lab": "baidu",
+   "hf_repo": "baidu/ERNIE-5.5-Flash-Base-BF16",
+   "t0_utc": "2026-10-30T04:54:13Z",
+   "architecture": "Ernie5_5_MoeForCausalLM",
+   "arch_note": null,
+   "cuda": {
+    "state": "provisional",
+    "date": "2026-11-06T08:22:25Z",
+    "url": "https://github.com/sgl-project/sglang/pull/48547",
+    "gap_h": null
+   },
+   "tpu": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_runs": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "tpu_optimized": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "ascend": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_author_label": "—",
+   "within_window": "no",
+   "decided": false,
+   "provisional": true
   },
   {
    "release_id": "T002",
@@ -90,6 +131,129 @@
    "within_window": "yes",
    "decided": false,
    "provisional": true
+  },
+  {
+   "release_id": "T004",
+   "model": "Inkling-2-Small",
+   "lab": "thinkingmachines",
+   "hf_repo": "thinkingmachines/Inkling-2-Small",
+   "t0_utc": "2026-11-12T19:53:15Z",
+   "architecture": "Inkling2ForConditionalGeneration",
+   "arch_note": null,
+   "cuda": {
+    "state": "provisional",
+    "date": "2026-11-18T17:14:32Z",
+    "url": "https://github.com/vllm-project/vllm/pull/67325",
+    "gap_h": null
+   },
+   "tpu": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_runs": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "tpu_optimized": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "ascend": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_author_label": "—",
+   "within_window": "pending",
+   "decided": false,
+   "provisional": false
+  },
+  {
+   "release_id": "T005",
+   "model": "Hy4-flash",
+   "lab": "Tencent",
+   "hf_repo": "tencent/Hy4-flash",
+   "t0_utc": "2026-11-17T13:19:30Z",
+   "architecture": "HYV4FlashForConditionalGeneration",
+   "arch_note": null,
+   "cuda": {
+    "state": "provisional",
+    "date": "2026-11-19T01:22:17Z",
+    "url": "https://github.com/vllm-project/vllm/pull/68296",
+    "gap_h": null
+   },
+   "tpu": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_runs": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "tpu_optimized": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "ascend": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_author_label": "—",
+   "within_window": "pending",
+   "decided": false,
+   "provisional": false
+  },
+  {
+   "release_id": "T006",
+   "model": "Inkling-2-Mini",
+   "lab": "thinkingmachines",
+   "hf_repo": "thinkingmachines/Inkling-2-Mini",
+   "t0_utc": "2026-11-20T22:02:14Z",
+   "architecture": "Inkling2LoopForConditionalGeneration",
+   "arch_note": null,
+   "cuda": {
+    "state": "provisional",
+    "date": "2026-11-21T16:19:33Z",
+    "url": "https://github.com/vllm-project/vllm/pull/69028",
+    "gap_h": null
+   },
+   "tpu": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_runs": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "tpu_optimized": {
+    "state": "none",
+    "date": null,
+    "url": null
+   },
+   "ascend": {
+    "state": "none",
+    "date": null,
+    "url": null,
+    "gap_h": null
+   },
+   "tpu_author_label": "—",
+   "within_window": "pending",
+   "decided": false,
+   "provisional": false
   }
  ],
  "note": "Decided = CUDA and TPU cells reviewer-verified (or TPU still absent after the window). * = pre-checked candidate awaiting a reviewer label; not counted."

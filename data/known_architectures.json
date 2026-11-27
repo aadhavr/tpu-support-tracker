@@ -2,10 +2,14 @@
  "DeepseekV3ForCausalLM",
  "DeepseekV41ForCausalLM",
  "DeepseekV4ForCausalLM",
+ "Ernie5_5_MoeForCausalLM",
  "Gemma4ForConditionalGeneration",
  "Glm4MoeForCausalLM",
  "GlmMoeDsaForCausalLM",
  "GptOssForCausalLM",
+ "HYV4FlashForConditionalGeneration",
+ "Inkling2ForConditionalGeneration",
+ "Inkling2LoopForConditionalGeneration",
  "KimiK25ForConditionalGeneration",
  "KimiK31ForConditionalGeneration",
  "KimiK3ForConditionalGeneration",
@@ -15,5 +19,6 @@
  "MistralLarge4ForConditionalGeneration",
  "Qwen3MoeForCausalLM",
  "Qwen3_5MoeForCausalLM",
- "Qwen3_5MoeForConditionalGeneration"
+ "Qwen3_5MoeForConditionalGeneration",
+ "Step5ForConditionalGeneration"
 ]

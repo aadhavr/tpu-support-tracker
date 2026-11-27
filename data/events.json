@@ -292,6 +292,92 @@
       "evidence": "email domain primatrix.ai"
      }
     ]
+   },
+   {
+    "repo": "sgl-project/sglang-torchtpu",
+    "pr": 2101,
+    "url": "https://github.com/sgl-project/sglang-torchtpu/pull/2101",
+    "sha": "1788e200c6d8f0e41f7a490336f339c980df3576",
+    "merged_at": "2026-11-16T17:07:58Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 4,
+    "files": [
+     "sglang_tpu/models/deepseek_v41/",
+     "benchmark/tpu/recipe/configs/deepseek_v41_flash.py",
+     "test/registered/tpu/nightly-accuracy/test_tpu_deepseek_v41_flash_gsm8k.py",
+     ".github/workflows/accuracy-test-tpu.yml"
+    ],
+    "matched": "deepseek_v41 (model, recipe, nightly gate)",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [
+     "runs",
+     "optimized"
+    ],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): [TPU] DeepSeek-V4.1 Flash text model (PR1); read in full (34 files): model code, launch recipe, nightly GSM8K gate (baseline 0.971 'measured on TPU'); v5/raw/patches/sgl-project_sglang-torchtpu_1788e200c6d8.patch. Self-merged by JamesBrianD.",
+    "author_label": "Google + other (primatrix.ai)",
+    "authors": [
+     {
+      "role": "commit author",
+      "login": "JamesBrianD",
+      "name": "Brian",
+      "email_domain": "primatrix.ai",
+      "label": "other (primatrix.ai)",
+      "evidence": "email domain primatrix.ai"
+     },
+     {
+      "role": "co-author",
+      "login": null,
+      "name": "Jimmy Tsai",
+      "email_domain": "google.com",
+      "label": "Google",
+      "evidence": "email domain google.com"
+     },
+     {
+      "role": "co-author",
+      "login": null,
+      "name": "Richard Liu",
+      "email_domain": "google.com",
+      "label": "Google",
+      "evidence": "email domain google.com"
+     },
+     {
+      "role": "co-author",
+      "login": null,
+      "name": "sixiang-google",
+      "email_domain": "google.com",
+      "label": "Google",
+      "evidence": "email domain google.com"
+     },
+     {
+      "role": "co-author",
+      "login": null,
+      "name": "Weida Hong",
+      "email_domain": "google.com",
+      "label": "Google",
+      "evidence": "email domain google.com"
+     },
+     {
+      "role": "co-author",
+      "login": null,
+      "name": "Wenqin Yang",
+      "email_domain": "google.com",
+      "label": "Google",
+      "evidence": "email domain google.com"
+     },
+     {
+      "role": "co-author",
+      "login": null,
+      "name": "yuyanpeng-google",
+      "email_domain": "google.com",
+      "label": "Google",
+      "evidence": "email domain google.com"
+     }
+    ]
    }
   ],
   "kinds": {
@@ -1608,7 +1694,7 @@
  {
   "release_id": "T001",
   "platform": "CUDA",
-  "status": "none",
+  "status": "candidate",
   "url": null,
   "repo": null,
   "event_at": null,
@@ -1617,7 +1703,31 @@
   "relative_gap_h": null,
   "upper_bound": false,
   "issue": null,
-  "candidates": [],
+  "candidates": [
+   {
+    "repo": "vllm-project/vllm",
+    "pr": 64534,
+    "url": "https://github.com/vllm-project/vllm/pull/64534",
+    "sha": "25e9f7b3f2",
+    "merged_at": "2026-11-13T15:05:05Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 1,
+    "files": [
+     "vllm/models/mistral/mistral_large4/"
+    ],
+    "matched": "mistral_large4",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): [Model] Add Mistral Large 4; GitHub commit search (v5/raw/search_cuda_commits.json); earlier vllm#64527 is a docs recipe only",
+    "author_label": "unknown",
+    "authors": []
+   }
+  ],
   "note": "Out of scope: Docker images and docs recipes only (vllm#64527); no model code on main."
  },
  {
@@ -1665,7 +1775,7 @@
   "authors": [],
   "author_context": [],
   "author_source": null,
-  "note": null
+  "note": "Open, unmerged: vllm-torchtpu#2581 '[Model][Mistral Large 4] Add Mistral Large 4' (author gnovack; gmail address, no org, no employer on profile = unknown), opened 2026-10-29; none on any main as of 2026-11-27."
  },
  {
   "release_id": "T001",
@@ -1845,5 +1955,544 @@
   "issue": null,
   "candidates": [],
   "note": "Out of scope: vllm-ascend#20988 (2026-11-04T16:09:19Z) is a deployment guide using Docker images; vLLM-Ascend v0.30.0 has no K3.1 code."
+ },
+ {
+  "release_id": "T003",
+  "platform": "CUDA",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "sgl-project/sglang",
+    "pr": 48547,
+    "url": "https://github.com/sgl-project/sglang/pull/48547",
+    "sha": "ed61eca15f",
+    "merged_at": "2026-11-06T08:22:25Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 1,
+    "files": [
+     "python/sglang/srt/models/ernie55.py"
+    ],
+    "matched": "Ernie5_5_MoeForCausalLM",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): [Feat] model: Support ERNIE 5.5 Flash; v5/raw/search_cuda_commits.json",
+    "author_label": "unknown",
+    "authors": []
+   }
+  ],
+  "note": null
+ },
+ {
+  "release_id": "T003",
+  "platform": "TPU",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": "None. sglang-torchtpu carries ernie55.py only through the upstream sync (not a TPU path); no TPU recipe, test or PR."
+ },
+ {
+  "release_id": "T003",
+  "platform": "Ascend",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "note": null
+ },
+ {
+  "release_id": "T004",
+  "platform": "CUDA",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "vllm-project/vllm",
+    "pr": 67325,
+    "url": "https://github.com/vllm-project/vllm/pull/67325",
+    "sha": "abb8194dc3",
+    "merged_at": "2026-11-18T17:14:32Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 1,
+    "files": [
+     "vllm/models/inkling2/"
+    ],
+    "matched": "Inkling2ForConditionalGeneration",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): [Model] Add Inkling 2 Small for Blackwell; v5/raw/search_cuda_commits.json (recipe #67319 of 2026-11-12 is docs only; SGLang#50186 merged 2026-11-19T15:35:20Z)",
+    "author_label": "other",
+    "authors": []
+   }
+  ],
+  "note": null
+ },
+ {
+  "release_id": "T004",
+  "platform": "TPU",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": "No TPU code on main. Cookbook config names Docker image lmsysorg/sglang:dev-inkling-2-small-tpu (excluded). Open: sglang-torchtpu#2162 (Bob-Chen222, label other: Carnegie Mellon University), vllm-torchtpu#3651-3653 (hashkanna, unknown)."
+ },
+ {
+  "release_id": "T004",
+  "platform": "Ascend",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "note": null
+ },
+ {
+  "release_id": "T005",
+  "platform": "CUDA",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "vllm-project/vllm",
+    "pr": 68296,
+    "url": "https://github.com/vllm-project/vllm/pull/68296",
+    "sha": "b067b6f6fa",
+    "merged_at": "2026-11-19T01:22:17Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 1,
+    "files": [
+     "vllm/models/hy_v4_flash/"
+    ],
+    "matched": "HYV4FlashForConditionalGeneration",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): [Model] Add HY4 Flash and multimodal support; v5/raw/search_round2.json",
+    "author_label": "unknown",
+    "authors": []
+   }
+  ],
+  "note": null
+ },
+ {
+  "release_id": "T005",
+  "platform": "TPU",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": "No TPU PR or code found for Hy4-flash in the four TPU repos as of 2026-11-27."
+ },
+ {
+  "release_id": "T005",
+  "platform": "Ascend",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "note": null
+ },
+ {
+  "release_id": "T006",
+  "platform": "CUDA",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "vllm-project/vllm",
+    "pr": 69028,
+    "url": "https://github.com/vllm-project/vllm/pull/69028",
+    "sha": "ab18334a4f",
+    "merged_at": "2026-11-21T16:19:33Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 1,
+    "files": [
+     "vllm/models/inkling2/"
+    ],
+    "matched": "Inkling2LoopForConditionalGeneration",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): [Model] Add Inkling 2 Mini; v5/raw/search_round2.json",
+    "author_label": "other",
+    "authors": []
+   }
+  ],
+  "note": null
+ },
+ {
+  "release_id": "T006",
+  "platform": "TPU",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": "No TPU code on main; open PRs vllm-torchtpu#3652/#3653 (hashkanna) add Inkling2Loop ops and a reference model."
+ },
+ {
+  "release_id": "T006",
+  "platform": "Ascend",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "note": null
+ },
+ {
+  "release_id": "T007",
+  "platform": "CUDA",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "vllm-project/vllm",
+    "pr": 61727,
+    "url": "https://github.com/vllm-project/vllm/pull/61727",
+    "sha": null,
+    "merged_at": "2026-10-19T10:35:32Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 1,
+    "files": [
+     "vllm/models/step5/"
+    ],
+    "matched": "Step5ForConditionalGeneration",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): v4 t3_screen.csv (assistant check)",
+    "author_label": "unknown",
+    "authors": []
+   }
+  ],
+  "note": null
+ },
+ {
+  "release_id": "T007",
+  "platform": "TPU",
+  "status": "none",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [],
+  "kinds": {
+   "runs": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   },
+   "optimized": {
+    "status": "none",
+    "url": null,
+    "repo": null,
+    "event_at": null,
+    "dating_basis": null,
+    "gap_h": null,
+    "relative_gap_h": null,
+    "evidence": null,
+    "issue": null,
+    "author_label": null,
+    "authors": []
+   }
+  },
+  "author_label": null,
+  "authors": [],
+  "author_context": [],
+  "author_source": null,
+  "note": "None on any TPU engine's main or in any PR found as of 2026-11-27."
+ },
+ {
+  "release_id": "T007",
+  "platform": "Ascend",
+  "status": "candidate",
+  "url": null,
+  "repo": null,
+  "event_at": null,
+  "dating_basis": null,
+  "gap_h": null,
+  "relative_gap_h": null,
+  "upper_bound": false,
+  "issue": null,
+  "candidates": [
+   {
+    "repo": "vllm-project/vllm-ascend",
+    "pr": 20946,
+    "url": "https://github.com/vllm-project/vllm-ascend/pull/20946",
+    "sha": "4c83031626",
+    "merged_at": "2026-11-18T12:20:42Z",
+    "dating_basis": "main merge",
+    "on_default_branch": true,
+    "files_changed": 2,
+    "files": [
+     "vllm_ascend/models/step5/model.py",
+     "vllm_ascend/models/step5/vl.py"
+    ],
+    "matched": "Step5ForConditionalGeneration",
+    "platform_match": "path",
+    "issue": null,
+    "status": "candidate",
+    "found": "2026-11-07T00:00:00Z",
+    "kind_hints": [],
+    "kinds": [],
+    "prechecked": "nov4/semi_test/v5/ (assistant check, not reviewer-labelled): [Feature][Model] Support Step-5-Preview on Ascend (950DT only); v5/raw/ascend_step5_paths.json",
+    "author_label": "other (huawei.com)",
+    "authors": [
+     {
+      "role": "commit author",
+      "login": null,
+      "name": "yulinfeng2",
+      "email_domain": "huawei.com",
+      "label": "other (huawei.com)",
+      "evidence": "email domain huawei.com"
+     }
+    ]
+   }
+  ],
+  "note": null
  }
 ]
