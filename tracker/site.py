@@ -325,7 +325,7 @@ def baseline_table(path=None):
         f"<tr><td>{e(r['release'])}<br><small>{e(r['lab'])} \u00b7 T0 {_d10(r['T0_utc'])}</small></td>"
         f"<td>{_d10(r['cuda_main_utc'])}</td><td>{e(r['tpu_first_in_window'])}</td>"
         f"<td>{e(r[st].split(' (')[0].split(' no TPU')[0])}</td></tr>" for r in rows)
-    return (f'<h3>{BASELINE_LABEL}</h3><p class="note"><b>{BASELINE_NOTE[0].upper() + BASELINE_NOTE[1:]}.</b> Fixed table, '
+    return (f'<h3>{BASELINE_LABEL} (as of 2026-11-28)</h3><p class="note"><b>{BASELINE_NOTE[0].upper() + BASELINE_NOTE[1:]}.</b> Fixed table, '
             f'status as of 2026-11-28T02:18Z; new architectures only.</p><ul class="note">{vs}</ul>'
             '<table><thead><tr><th>Release</th><th>CUDA on main</th><th>First TPU in window</th><th>Status</th></tr></thead>'
             f'<tbody>{body}</tbody></table>')

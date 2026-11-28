@@ -36,6 +36,7 @@ class Baseline(unittest.TestCase):
     def test_baseline_table(self):
         h = site.baseline_table()
         self.assertIn("Baseline since SemiAnalysis", h)
+        self.assertIn("prediction (as of 2026-11-28)</h3>", h)
         self.assertIn("not reviewer-verified", h)
         self.assertIn("Since the prediction: 1 of 8 decided within 14 d (3 undecided)", h)
         self.assertIn("First five by T0: 1 of 5 decided", h)
