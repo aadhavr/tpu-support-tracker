@@ -301,9 +301,42 @@ def tpu_authors_table(releases, events):
             'never set a label.</p>')
 
 
+BASELINE_LABEL = "Baseline since SemiAnalysis\u2019s 2026-09-07 prediction"
+BASELINE_NOTE = "author\u2019s checks, not reviewer-verified"
+
+
+def baseline_table(path=None):
+    """Fixed baseline from data/scorecard_v5c.csv (never recomputed): 11 scored new-architecture releases, three views."""
+    path = path or os.path.join(ROOT, "data", "scorecard_v5c.csv")
+    try:
+        rows = [r for r in csv.DictReader(open(path, encoding="utf-8")) if r["order_by_T0"] != "\u2014"]
+    except OSError:
+        return ""
+    st = "status_2026-11-28T02:18Z"
+    def tally(sel):
+        s = [r for r in rows if sel(r)]
+        d = [r for r in s if r[st].startswith("decided")]
+        return len(d), len(s), sum(1 for r in d if "YES" in r[st])
+    views = [("Since the prediction", lambda r: r["in_view_since_prediction"] == "yes"),
+             ("First five by T0", lambda r: r["in_first_five_by_T0"] == "yes"),
+             ("Top-20 labs only", lambda r: r["in_top20_labs_view"] == "yes")]
+    vs = "".join(f"<li>{e(n)}: {y} of {d} decided within 14 d ({n_ - d} undecided)</li>" for n, (d, n_, y) in ((n, tally(f)) for n, f in views))
+    body = "".join(
+        f"<tr><td>{e(r['release'])}<br><small>{e(r['lab'])} \u00b7 T0 {_d10(r['T0_utc'])}</small></td>"
+        f"<td>{_d10(r['cuda_main_utc'])}</td><td>{e(r['tpu_first_in_window'])}</td>"
+        f"<td>{e(r[st].split(' (')[0].split(' no TPU')[0])}</td></tr>" for r in rows)
+    return (f'<h3>{BASELINE_LABEL}</h3><p class="note"><b>{BASELINE_NOTE[0].upper() + BASELINE_NOTE[1:]}.</b> Fixed table, '
+            f'status as of 2026-11-28T02:18Z; new architectures only.</p><ul class="note">{vs}</ul>'
+            '<table><thead><tr><th>Release</th><th>CUDA on main</th><th>First TPU in window</th><th>Status</th></tr></thead>'
+            f'<tbody>{body}</tbody></table>')
+
+
 def scorecard_view(card):
     if not card:
         return "<p>No scorecard.</p>"
+    if not card.get("started", True):
+        return (f'<p class="note"><b>Forward test:</b> \u201c{e(card["prediction"])}.\u201d <b>Starts on publication.</b> '
+                'Nothing is counted until then.</p>' + baseline_table())
 
     def c(x):
         if x["state"] == "verified":
@@ -326,7 +359,7 @@ def scorecard_view(card):
             ')</th><th>CUDA</th><th>TPU runs</th><th>TPU optimized</th><th>Ascend</th><th>TPU author</th>'
             f'<th>TPU within {card["window_days"]} d of CUDA</th></tr></thead><tbody>' + "".join(rows) +
             f'</tbody></table><p class="note">{e(card["note"])} “Within” uses the first TPU-specific event (frozen '
-            'definition).</p>')
+            'definition).</p>' + baseline_table())
 
 
 def chart_coverage(cov, width=720):
@@ -413,7 +446,7 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
 <h2>Days to first TPU-specific support, by release date</h2>{c2}
 <h2>Open releases</h2>{tbl}
 <h2>TPU events and authors</h2>{tpu_authors_table(releases, events)}
-<h2>Scorecard: non-Google new architectures since {e(_d10((scorecard or {}).get("since")))}</h2>{scorecard_view(scorecard)}
+<h2>Scorecard: forward test (non-Google new architectures{(" since " + e(_d10(scorecard["since"]))) if (scorecard or {}).get("since") else ", starts on publication"})</h2>{scorecard_view(scorecard)}
 <h2>Demand-weighted coverage</h2><p class="note">Share of open-weight OpenRouter token demand (top 50, mapped models) whose architecture a TPU or Ascend engine could run upstream that week.</p>{chart_coverage(coverage)}
 <h2>Pending candidates</h2>{pend}
 <h2>Method</h2>{METHOD}

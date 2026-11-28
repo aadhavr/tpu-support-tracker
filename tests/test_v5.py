@@ -67,7 +67,8 @@ class V5Data(unittest.TestCase):
         self.assertEqual(s["tpu_minus_cuda"]["median_h"], 2428.9)
 
     def test_scorecard_since_window(self):
-        card = build_scorecard(store.load("releases"), store.load("events"), CFG, datetime(2026, 11, 27, 3, 0, tzinfo=timezone.utc))
+        cfg = json.loads(json.dumps(CFG)); cfg["scorecard"]["PUBLISH_DATE"] = "2026-10-20T00:00:00Z"   # engine test with a fixed start
+        card = build_scorecard(store.load("releases"), store.load("events"), cfg, datetime(2026, 11, 27, 3, 0, tzinfo=timezone.utc))
         ids = [r["release_id"] for r in card["rows"]]
         self.assertEqual(ids, ["T001", "T003", "T002", "T004", "T005", "T006"])   # T0 order; Step-5 (T0 2026-09-20) excluded
         self.assertEqual(card["decided"], 0)                            # nothing reviewer-verified yet

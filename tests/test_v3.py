@@ -147,7 +147,7 @@ class Kinds(unittest.TestCase):
 
 class Scorecard(unittest.TestCase):
     now = datetime(2026, 11, 30, tzinfo=timezone.utc)
-    cfg = dict(scorecard=dict(since="2026-10-20T00:00:00Z", window_days=14, prediction="p", prediction_n=5,
+    cfg = dict(scorecard=dict(PUBLISH_DATE="2026-10-20T00:00:00Z", since="2026-10-20T00:00:00Z", window_days=14, prediction="p", prediction_n=5,
                               prediction_max_within=2, exclude_labs=["Google"]))
 
     def test_within(self):

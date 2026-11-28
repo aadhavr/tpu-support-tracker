@@ -46,7 +46,12 @@ def within(cuda, tpu, now, days):
 
 def build_scorecard(releases, events, cfg, now):
     sc = cfg["scorecard"]
-    since, days = parse_ts(sc["since"]), sc["window_days"]
+    days = sc["window_days"]
+    if not sc.get("PUBLISH_DATE"):  # forward test starts on publication; nothing is counted before then
+        return dict(as_of=iso(now), since=None, started=False, window_days=days, prediction=sc["prediction"], counted=0,
+                    decided=0, within_decided=0, within_provisional=0, prediction_status="not_started", rows=[],
+                    note="Forward test starts on publication (PUBLISH_DATE in config.json is not set).")
+    since = parse_ts(sc["PUBLISH_DATE"])
     ev = {(e["release_id"], e["platform"]): e for e in events}
     rows = []
     for r in sorted(releases, key=lambda r: r["t0_utc"]):
@@ -77,7 +82,7 @@ def build_scorecard(releases, events, cfg, now):
         status = "held"
     else:
         status = "open"
-    return dict(as_of=iso(now), since=sc["since"], window_days=days, prediction=sc["prediction"],
+    return dict(as_of=iso(now), since=sc["PUBLISH_DATE"], started=True, window_days=days, prediction=sc["prediction"],
                 counted=len(first), decided=len(dec), within_decided=yes, within_provisional=prov_yes,
                 prediction_status=status, rows=rows,
                 note=("Decided = CUDA and TPU cells reviewer-verified (or TPU still absent after the window). "
