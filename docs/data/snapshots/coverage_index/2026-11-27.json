@@ -1,0 +1,360 @@
+{
+ "20261112152622": {
+  "capture": "rankings__20261112152622.html.gz",
+  "window_end": "2026-11-11",
+  "open_visible": 12,
+  "missing_tokens_max": 19122358599352,
+  "mapped_tokens": 133176675640053,
+  "unmapped_open": [],
+  "unknown_openness": [
+   "stealth/crouton-alpha"
+  ],
+  "top_model": "deepseek/deepseek-v4.1-flash-20261017",
+  "top_model_share": 0.3994,
+  "top_class": "DeepseekV41ForCausalLM",
+  "top_class_share": 0.5218,
+  "tpu": 0.2532,
+  "tpu_low": 0.2214,
+  "tpu_high": 0.3469,
+  "tpu_ex_largest": 0.4215,
+  "tpu_ex_largest_class": 0.5294,
+  "tpu_ex_google": 0.2532,
+  "tpu_chinese": 0.2404,
+  "tpu_new_arch": 0.1415,
+  "tpu_older_arch": 1.0,
+  "ascend": 0.7749,
+  "ascend_low": 0.6776,
+  "ascend_high": 0.8032,
+  "ascend_ex_largest": 0.6253,
+  "ascend_ex_largest_class": 0.5294,
+  "ascend_ex_google": 0.7749,
+  "ascend_chinese": 0.7868,
+  "ascend_new_arch": 0.7413,
+  "ascend_older_arch": 1.0,
+  "uncovered_tpu": [
+   [
+    "deepseek/deepseek-v4.1-flash-20261017",
+    0.3994,
+    "DeepseekV41ForCausalLM"
+   ],
+   [
+    "tencent/hy4-20261104",
+    0.1519,
+    "HYV4VLForConditionalGeneration"
+   ],
+   [
+    "deepseek/deepseek-v4.1-flash-20260910",
+    0.1224,
+    "DeepseekV41ForCausalLM"
+   ],
+   [
+    "stepfun/step-5-preview-20261008",
+    0.0517,
+    "Step5ForConditionalGeneration"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0215,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ],
+  "uncovered_ascend": [
+   [
+    "tencent/hy4-20261104",
+    0.1519,
+    "HYV4VLForConditionalGeneration"
+   ],
+   [
+    "stepfun/step-5-preview-20261008",
+    0.0517,
+    "Step5ForConditionalGeneration"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0215,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ]
+ },
+ "20261115194434": {
+  "capture": "rankings__20261115194434.html.gz",
+  "window_end": "2026-11-14",
+  "open_visible": 13,
+  "missing_tokens_max": 15598066067101,
+  "mapped_tokens": 137850045011770,
+  "unmapped_open": [],
+  "unknown_openness": [],
+  "top_model": "deepseek/deepseek-v4.1-flash-20261017",
+  "top_model_share": 0.421,
+  "top_class": "DeepseekV41ForCausalLM",
+  "top_class_share": 0.5349,
+  "tpu": 0.2585,
+  "tpu_low": 0.2323,
+  "tpu_high": 0.3339,
+  "tpu_ex_largest": 0.4466,
+  "tpu_ex_largest_class": 0.5559,
+  "tpu_ex_google": 0.2585,
+  "tpu_chinese": 0.2464,
+  "tpu_new_arch": 0.1337,
+  "tpu_older_arch": 1.0,
+  "ascend": 0.7935,
+  "ascend_low": 0.7128,
+  "ascend_high": 0.8145,
+  "ascend_ex_largest": 0.6433,
+  "ascend_ex_largest_class": 0.5559,
+  "ascend_ex_google": 0.7935,
+  "ascend_chinese": 0.8063,
+  "ascend_new_arch": 0.7587,
+  "ascend_older_arch": 1.0,
+  "uncovered_tpu": [
+   [
+    "deepseek/deepseek-v4.1-flash-20261017",
+    0.421,
+    "DeepseekV41ForCausalLM"
+   ],
+   [
+    "tencent/hy4-20261104",
+    0.1374,
+    "HYV4VLForConditionalGeneration"
+   ],
+   [
+    "deepseek/deepseek-v4.1-flash-20260910",
+    0.1139,
+    "DeepseekV41ForCausalLM"
+   ],
+   [
+    "stepfun/step-5-preview-20261008",
+    0.0476,
+    "Step5ForConditionalGeneration"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0215,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ],
+  "uncovered_ascend": [
+   [
+    "tencent/hy4-20261104",
+    0.1374,
+    "HYV4VLForConditionalGeneration"
+   ],
+   [
+    "stepfun/step-5-preview-20261008",
+    0.0476,
+    "Step5ForConditionalGeneration"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0215,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ]
+ },
+ "20261122220514": {
+  "capture": "rankings__20261122220514.html.gz",
+  "window_end": "2026-11-21",
+  "open_visible": 13,
+  "missing_tokens_max": 17970772229102,
+  "mapped_tokens": 128671387056125,
+  "unmapped_open": [],
+  "unknown_openness": [],
+  "top_model": "deepseek/deepseek-v4.1-flash-20261017",
+  "top_model_share": 0.4921,
+  "top_class": "DeepseekV41ForCausalLM",
+  "top_class_share": 0.6113,
+  "tpu": 0.8699,
+  "tpu_low": 0.7633,
+  "tpu_high": 0.8858,
+  "tpu_ex_largest": 0.7438,
+  "tpu_ex_largest_class": 0.6653,
+  "tpu_ex_google": 0.8699,
+  "tpu_chinese": 0.8865,
+  "tpu_new_arch": 0.8491,
+  "tpu_older_arch": 1.0,
+  "ascend": 0.8998,
+  "ascend_low": 0.7895,
+  "ascend_high": 0.912,
+  "ascend_ex_largest": 0.8026,
+  "ascend_ex_largest_class": 0.7421,
+  "ascend_ex_google": 0.8998,
+  "ascend_chinese": 0.9179,
+  "ascend_new_arch": 0.8837,
+  "ascend_older_arch": 1.0,
+  "uncovered_tpu": [
+   [
+    "tencent/hy4-flash-20261116",
+    0.0506,
+    "HYV4FlashForConditionalGeneration"
+   ],
+   [
+    "stepfun/step-5-preview-20261008",
+    0.0299,
+    "Step5ForConditionalGeneration"
+   ],
+   [
+    "baidu/ernie-5.5-flash-preview-20261110",
+    0.0272,
+    "Ernie5_5_MoeForCausalLM"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0224,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ],
+  "uncovered_ascend": [
+   [
+    "tencent/hy4-flash-20261116",
+    0.0506,
+    "HYV4FlashForConditionalGeneration"
+   ],
+   [
+    "baidu/ernie-5.5-flash-preview-20261110",
+    0.0272,
+    "Ernie5_5_MoeForCausalLM"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0224,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ]
+ },
+ "20261125022250": {
+  "capture": "rankings__20261125022250.html.gz",
+  "window_end": "2026-11-24",
+  "open_visible": 12,
+  "missing_tokens_max": 15681022668656,
+  "mapped_tokens": 154553592541326,
+  "unmapped_open": [],
+  "unknown_openness": [
+   "typesafe/jev-1.14-20261014"
+  ],
+  "top_model": "deepseek/deepseek-v4.1-flash-20261017",
+  "top_model_share": 0.4526,
+  "top_class": "DeepseekV41ForCausalLM",
+  "top_class_share": 0.5494,
+  "tpu": 0.7731,
+  "tpu_low": 0.7019,
+  "tpu_high": 0.794,
+  "tpu_ex_largest": 0.5854,
+  "tpu_ex_largest_class": 0.4964,
+  "tpu_ex_google": 0.7731,
+  "tpu_chinese": 0.7818,
+  "tpu_new_arch": 0.718,
+  "tpu_older_arch": 1.0,
+  "ascend": 0.7731,
+  "ascend_low": 0.7019,
+  "ascend_high": 0.794,
+  "ascend_ex_largest": 0.5854,
+  "ascend_ex_largest_class": 0.4964,
+  "ascend_ex_google": 0.7731,
+  "ascend_chinese": 0.7818,
+  "ascend_new_arch": 0.718,
+  "ascend_older_arch": 1.0,
+  "uncovered_tpu": [
+   [
+    "tencent/hy4-flash-20261116",
+    0.1865,
+    "HYV4FlashForConditionalGeneration"
+   ],
+   [
+    "baidu/ernie-5.5-flash-preview-20261110",
+    0.0217,
+    "Ernie5_5_MoeForCausalLM"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0187,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ],
+  "uncovered_ascend": [
+   [
+    "tencent/hy4-flash-20261116",
+    0.1865,
+    "HYV4FlashForConditionalGeneration"
+   ],
+   [
+    "baidu/ernie-5.5-flash-preview-20261110",
+    0.0217,
+    "Ernie5_5_MoeForCausalLM"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0187,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ]
+ },
+ "20261112152622_v4_basis": {
+  "capture": "rankings__20261112152622.html.gz",
+  "window_end": "2026-11-11",
+  "open_visible": 12,
+  "missing_tokens_max": 19122358599352,
+  "mapped_tokens": 112949450759943,
+  "unmapped_open": [
+   "tencent/hy4-20261104"
+  ],
+  "unknown_openness": [
+   "stealth/crouton-alpha"
+  ],
+  "top_model": "deepseek/deepseek-v4.1-flash-20261017",
+  "top_model_share": 0.4709,
+  "top_class": "DeepseekV41ForCausalLM",
+  "top_class_share": 0.6152,
+  "tpu": 0.2985,
+  "tpu_low": 0.2553,
+  "tpu_high": 0.4001,
+  "tpu_ex_largest": 0.5641,
+  "tpu_ex_largest_class": 0.7758,
+  "tpu_ex_google": 0.2985,
+  "tpu_chinese": 0.2859,
+  "tpu_new_arch": 0.1714,
+  "tpu_older_arch": 1.0,
+  "ascend": 0.9137,
+  "ascend_low": 0.7814,
+  "ascend_high": 0.9262,
+  "ascend_ex_largest": 0.8369,
+  "ascend_ex_largest_class": 0.7758,
+  "ascend_ex_google": 0.9137,
+  "ascend_chinese": 0.9357,
+  "ascend_new_arch": 0.8981,
+  "ascend_older_arch": 1.0,
+  "uncovered_tpu": [
+   [
+    "deepseek/deepseek-v4.1-flash-20261017",
+    0.4709,
+    "DeepseekV41ForCausalLM"
+   ],
+   [
+    "deepseek/deepseek-v4.1-flash-20260910",
+    0.1443,
+    "DeepseekV41ForCausalLM"
+   ],
+   [
+    "stepfun/step-5-preview-20261008",
+    0.0609,
+    "Step5ForConditionalGeneration"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0254,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ],
+  "uncovered_ascend": [
+   [
+    "stepfun/step-5-preview-20261008",
+    0.0609,
+    "Step5ForConditionalGeneration"
+   ],
+   [
+    "nvidia/nemotron-3.5-super-vl-20261015",
+    0.0254,
+    "NemotronH_Omni_Reasoning_V3"
+   ]
+  ]
+ }
+}

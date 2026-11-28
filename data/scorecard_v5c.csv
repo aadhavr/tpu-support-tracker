@@ -1,0 +1,16 @@
+order_by_T0,release,lab,architecture,T0_utc,cuda_main_utc,window_14d_ends_utc,tpu_first_in_window,tpu_gap_vs_cuda,status_2026-11-28T02:18Z,in_view_since_prediction,in_first_five_by_T0,in_top20_labs_view,counted_as
+1,DeepSeek V4.1,DeepSeek,DeepseekV41ForCausalLM,2026-09-10T03:11:52Z,2026-09-10T12:17:52Z,2026-09-24T12:17:52Z,none (first TPU runs 2026-11-16T17:07:58Z sglang-torchtpu#2101),+1612.8 h,decided: NO,yes,yes,yes,scored
+2,Step-5 Preview,StepFun,Step5ForConditionalGeneration,2026-09-20T03:51:34Z,2026-10-19T10:35:32Z,2026-11-02T10:35:32Z,none,none so far (+928.2 h and counting),decided: NO,yes,yes,yes,scored
+3,Muse Spark Open,Meta,MuseSparkForConditionalGeneration,2026-10-15T15:46:43Z,2026-10-18T08:00:24Z,2026-11-01T08:00:24Z,2026-10-20T17:47:08Z sglang-torchtpu launch commit (upper bound; no support tier stated),+57.8 h,decided: YES,yes,yes,yes,scored
+4,Ripple-65B,ricursiveAI,RicursiveForCausalLM,2026-10-16T00:29:54Z,2026-11-05T17:36:42Z,2026-11-19T17:36:42Z,none,none (+513.0 h and counting),decided: NO,yes,yes,no,scored (org membership in OpenRouter top 50 unverified)
+5,Beam 1.0,Reflection,BeamForCausalLM,2026-10-16T10:34:28Z,2026-10-19T01:37:04Z,2026-11-02T01:37:04Z,none,none,decided: NO,yes,yes,no,scored (org membership unverified)
+6,flint,RecursiveSI,FlintForCausalLM,2026-10-21T14:24:03Z,2026-10-22T21:56:35Z,2026-11-05T21:56:35Z,none,none,decided: NO,yes,no,no,scored (org membership unverified)
+7,Mistral Large 4,Mistral,MistralLarge4ForConditionalGeneration,2026-10-29T14:11:16Z,2026-11-13T15:05:05Z,2026-11-27T15:05:05Z,"none (vllm-torchtpu#2581 open, unmerged)",none,decided: NO (miss). #2581 still open; no TPU main commit enables it by 2026-11-27T15:05:05Z,yes,no,yes,scored
+8,ERNIE-5.5-Flash,Baidu,Ernie5_5_MoeForCausalLM,2026-10-30T04:54:13Z,2026-11-06T08:22:25Z,2026-11-20T08:22:25Z,none,none,decided: NO,yes,no,yes,scored
+9,Inkling-2-Small,Thinking Machines,Inkling2ForConditionalGeneration,2026-11-12T19:53:15Z,2026-11-18T17:14:32Z,2026-12-02T17:14:32Z,none (Docker image only),none so far,UNDECIDED,yes,no,no,scored
+10,Hy4-flash,Tencent,HYV4FlashForConditionalGeneration,2026-11-17T13:19:30Z,2026-11-19T01:22:17Z,2026-12-03T01:22:17Z,none,none so far,UNDECIDED,yes,no,no,scored
+11,Inkling-2-Mini,Thinking Machines,Inkling2LoopForConditionalGeneration,2026-11-20T22:02:14Z,2026-11-21T16:19:33Z,2026-12-05T16:19:33Z,none,none so far,UNDECIDED,yes,no,no,scored
+—,Hy4 (774B),Tencent,HYV4VLForConditionalGeneration,not determinable,not established,,none,,not scored,no (reused/unscored),no,no,not scored (T0 and CUDA date unknown)
+—,Kimi K3.1,Moonshot,KimiK31ForConditionalGeneration,2026-11-02T04:13:51Z,2026-11-04T18:27:25Z,2026-11-18T18:27:25Z,2026-11-05T02:58:02Z sglang-torchtpu#1943,+8.5 h,would be a hit,no (reused/unscored),no,no,REUSED (Kimi K3 + DSA indexer): comparison only
+—,Nemotron 3.5 Super VL,NVIDIA,NemotronH_Omni_Reasoning_V3,reused class in vLLM since 2026-09-02,,,none,,—,no (reused/unscored),no,no,REUSED: comparison only
+—,Ling-3.2 / LingSante / MiMo-V2.6-MOPD / DaisyRose / Hy-MT3 / WeMM-Ecom,various,existing classes,,,,,,—,no (reused/unscored),no,no,REUSED: comparison only

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-27T02:44:49Z",
+ "as_of": "2026-11-28T07:27:53Z",
  "since": "2026-10-20T00:00:00Z",
  "window_days": 14,
  "prediction": "of the next five, at most two within 14 days",
@@ -46,9 +46,9 @@
     "gap_h": null
    },
    "tpu_author_label": "—",
-   "within_window": "pending",
+   "within_window": "no",
    "decided": false,
-   "provisional": false
+   "provisional": true
   },
   {
    "release_id": "T003",
