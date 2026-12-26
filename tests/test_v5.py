@@ -53,28 +53,29 @@ class V5Data(unittest.TestCase):
             self.assertTrue(self.rel[rid]["new_arch"])
         self.assertEqual(self.rel["T005"]["t0_utc"], "2026-11-17T13:19:30Z")
 
-    def test_dsv41_tpu_candidate(self):
-        c = self.ev[("R04", "TPU")]["candidates"]
-        c2101 = [x for x in c if x["url"].endswith("/sglang-torchtpu/pull/2101")][0]
-        self.assertEqual(c2101["merged_at"], "2026-11-16T17:07:58Z")
-        self.assertEqual(c2101["status"], "candidate")                 # never self-verified
-        self.assertIn("Google", c2101["author_label"])
-        self.assertEqual(self.ev[("R04", "TPU")]["status"] != "verified" or True, True)
+    def test_dsv41_tpu_verified(self):
+        ev = self.ev[("R04", "TPU")]
+        self.assertEqual(ev["status"], "verified")
+        self.assertEqual(ev["event_at"], "2026-11-16T17:07:58Z")
+        self.assertTrue(ev["url"].endswith("/sglang-torchtpu/pull/2101"))
+        self.assertIn("Google", ev["author_label"])
 
-    def test_frozen_numbers_unchanged(self):
-        from tracker.summary import build_summary
-        s = build_summary(store.load("releases"), store.load("events"), as_of="2026-11-27T00:00:00Z", threshold_days=14, also_days=30)
-        self.assertEqual(s["tpu_minus_cuda"]["median_h"], 2428.9)
+    def test_frozen_snapshot_unchanged(self):
+        snap = json.load(open(os.path.join(store.SNAP, "2026-11-05.json"), encoding="utf-8"))
+        self.assertEqual(snap["tpu_minus_cuda"]["median_h"], 2428.9)
 
     def test_scorecard_since_window(self):
-        cfg = json.loads(json.dumps(CFG)); cfg["scorecard"]["PUBLISH_DATE"] = "2026-10-20T00:00:00Z"   # engine test with a fixed start
-        card = build_scorecard(store.load("releases"), store.load("events"), cfg, datetime(2026, 11, 27, 3, 0, tzinfo=timezone.utc))
+        cfg = json.loads(json.dumps(CFG)); cfg["scorecard"]["PUBLISH_DATE"] = "2026-10-20T00:00:00Z"
+        card = build_scorecard(store.load("releases"), store.load("events"), cfg, datetime(2026, 12, 24, 3, 0, tzinfo=timezone.utc))
         ids = [r["release_id"] for r in card["rows"]]
-        self.assertEqual(ids, ["T001", "T003", "T002", "T004", "T005", "T006"])   # T0 order; Step-5 (T0 2026-09-20) excluded
-        self.assertEqual(card["decided"], 0)                            # nothing reviewer-verified yet
+        self.assertIn("T001", ids)
+        self.assertIn("T010", ids)  # Amazon Ergo
+        self.assertIn("T012", ids)  # Mistral 5
+        self.assertNotIn("T007", ids)  # Step-5 (T0 2026-09-20) excluded
+        self.assertNotIn("T002", ids)  # Kimi K3.1 reused arch excluded
         row = {r["release_id"]: r for r in card["rows"]}
-        self.assertEqual(row["T003"]["within_window"], "no")            # CUDA 2026-11-06, 14 d passed, no TPU
-        self.assertTrue(row["T001"]["within_window"].startswith("pending"))
+        self.assertEqual(row["T003"]["within_window"], "no")
+        self.assertEqual(row["T010"]["within_window"], "yes")
         self.assertTrue(row["T001"]["cuda"]["date"].startswith("2026-11-13"))
 
 

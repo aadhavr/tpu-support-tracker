@@ -323,7 +323,7 @@
   "hf_repo": "moonshotai/Kimi-K3.1-Pro",
   "architecture": "KimiK31ForConditionalGeneration",
   "model_type": "kimi_k31",
-  "new_arch": true,
+  "new_arch": false,
   "t0_utc": "2026-11-02T04:13:51Z",
   "t0_note": "max(HF repo creation, first weight-file commit). T0 footnote: first public evidence 2026-11-04T15:33:58Z (sglang#48413), 59.3 h later; HF discussion #1 absent",
   "hf_created": "2026-11-02T04:13:51Z",
@@ -336,7 +336,7 @@
  {
   "release_id": "T003",
   "model": "ERNIE-5.5-Flash",
-  "lab": "baidu",
+  "lab": "Baidu",
   "hf_repo": "baidu/ERNIE-5.5-Flash-Base-BF16",
   "architecture": "Ernie5_5_MoeForCausalLM",
   "model_type": "ernie5_5_moe",
@@ -352,7 +352,7 @@
  {
   "release_id": "T004",
   "model": "Inkling-2-Small",
-  "lab": "thinkingmachines",
+  "lab": "Thinking Machines",
   "hf_repo": "thinkingmachines/Inkling-2-Small",
   "architecture": "Inkling2ForConditionalGeneration",
   "model_type": "inkling2",
@@ -384,7 +384,7 @@
  {
   "release_id": "T006",
   "model": "Inkling-2-Mini",
-  "lab": "thinkingmachines",
+  "lab": "Thinking Machines",
   "hf_repo": "thinkingmachines/Inkling-2-Mini",
   "architecture": "Inkling2LoopForConditionalGeneration",
   "model_type": "inkling2_loop",
@@ -412,5 +412,77 @@
   "first_seen_by_tracker": "2026-11-27",
   "weight_gb": 1200.0,
   "source": "v5 backfill; T0 is before new_arch_since, so it is outside the scorecard"
+ },
+ {
+  "release_id": "T008",
+  "model": "Muse Spark Open",
+  "lab": "Meta",
+  "hf_repo": "meta-models/Muse-Spark-Open",
+  "architecture": "MuseSparkForConditionalGeneration",
+  "new_arch": true,
+  "t0_utc": "2026-10-15T15:46:43Z",
+  "t0_note": "",
+  "first_seen_by_tracker": "2026-10-15T15:46:43Z",
+  "source": "hand check v5"
+ },
+ {
+  "release_id": "T009",
+  "model": "flint",
+  "lab": "RecursiveSI",
+  "hf_repo": "RecursiveSI/flint",
+  "architecture": "FlintForCausalLM",
+  "new_arch": true,
+  "t0_utc": "2026-10-21T14:24:03Z",
+  "t0_note": "",
+  "first_seen_by_tracker": "2026-10-21T14:24:03Z",
+  "source": "hand check v5"
+ },
+ {
+  "release_id": "T010",
+  "model": "Amazon Ergo",
+  "lab": "Amazon",
+  "hf_repo": "Amazon-FMR/Ergo",
+  "architecture": "ErgoForCausalLM",
+  "new_arch": true,
+  "t0_utc": "2026-12-01T17:33:36Z",
+  "t0_note": "",
+  "first_seen_by_tracker": "2026-12-01T17:33:36Z",
+  "source": "hand check v7"
+ },
+ {
+  "release_id": "T011",
+  "model": "Qwen4-35B-A3B",
+  "lab": "Qwen (Alibaba)",
+  "hf_repo": "Qwen/Qwen4-35B-A3B",
+  "architecture": "Qwen4MoeForConditionalGeneration",
+  "new_arch": false,
+  "t0_utc": "2026-12-03T15:29:25Z",
+  "t0_note": "",
+  "first_seen_by_tracker": "2026-12-03T15:29:25Z",
+  "source": "hand check v6"
+ },
+ {
+  "release_id": "T012",
+  "model": "Mistral 5 NemoChonk",
+  "lab": "Mistral",
+  "hf_repo": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "architecture": "Mistral5 (params.json)",
+  "new_arch": true,
+  "t0_utc": "2026-12-17T16:29:35Z",
+  "t0_note": "",
+  "first_seen_by_tracker": "2026-12-17T16:29:35Z",
+  "source": "hand check v7"
+ },
+ {
+  "release_id": "T013",
+  "model": "GLM-5.4",
+  "lab": "Zhipu (Z.ai)",
+  "hf_repo": "zai-org/GLM-5.4",
+  "architecture": "GlmLoopForConditionalGeneration",
+  "new_arch": true,
+  "t0_utc": "2026-12-23T11:21:22Z",
+  "t0_note": "",
+  "first_seen_by_tracker": "2026-12-23T11:21:22Z",
+  "source": "hand check v7"
  }
 ]

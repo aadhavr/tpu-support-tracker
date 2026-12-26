@@ -1,15 +1,15 @@
 {
  "schema_version": 2,
- "last_updated": "2026-12-24T04:22:44Z",
+ "last_updated": "2026-12-26T01:26:24Z",
  "basis": "verified events only; new-architecture releases",
  "scope": "Measures first platform-specific support; models may run earlier via shared model code (vllm-ascend, ROCm/HIP, vLLM torch_xla TPU), which this method cannot detect.",
- "n_new_arch_releases": 20,
+ "n_new_arch_releases": 24,
  "tpu_minus_cuda": {
-  "median_h": 2428.9,
-  "median_days": 101.2,
-  "n": 10,
-  "n_upper_bound": 1,
-  "gt_24h": 10
+  "median_h": 1857.8,
+  "median_days": 77.4,
+  "n": 14,
+  "n_upper_bound": 2,
+  "gt_24h": 14
  },
  "ascend_minus_cuda": {
   "median_h": 693.3,
@@ -20,14 +20,14 @@
  },
  "absolute": {
   "CUDA": {
-   "median_h": 7.3,
-   "median_days": 0.3,
-   "n": 13
+   "median_h": 25.0,
+   "median_days": 1.0,
+   "n": 23
   },
   "TPU": {
-   "median_h": 2444.7,
-   "median_days": 101.9,
-   "n": 10
+   "median_h": 1912.6,
+   "median_days": 79.7,
+   "n": 14
   },
   "Ascend": {
    "median_h": 726.1,
@@ -37,18 +37,25 @@
  },
  "tpu_trend": {
   "metric": "Spearman rho, release date (T0) vs days to first TPU-specific support",
-  "n": 10,
-  "rho": -0.588,
+  "n": 14,
+  "rho": -0.741,
   "ci90": [
-   -0.868,
-   -0.113
+   -0.893,
+   -0.433
   ],
   "resamples": 10000,
   "seed": 20261104
  },
  "threshold_days": 14,
  "non_google_tpu_below_threshold": {
-  "14": [],
-  "30": []
+  "14": [
+   "T008",
+   "T010"
+  ],
+  "30": [
+   "T004",
+   "T008",
+   "T010"
+  ]
  }
 }
