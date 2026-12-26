@@ -22,7 +22,7 @@ class ForwardTest(unittest.TestCase):
         self.assertEqual((card["counted"], card["decided"], card["rows"]), (0, 0, []))
         self.assertEqual(card["prediction_status"], "not_started")
         html = site.scorecard_view(card)
-        self.assertIn("starts on post publication", html)
+        self.assertIn("starts at publication", html)
 
     def test_started_counts_from_publish_date(self):
         cfg = json.loads(json.dumps(CFG)); cfg["scorecard"]["PUBLISH_DATE"] = "2026-11-12T00:00:00Z"
@@ -44,7 +44,7 @@ class Baseline(unittest.TestCase):
     def test_baseline_in_both_states(self):
         started = {"started": True, "since": "2026-12-01T00:00:00Z", "window_days": 14, "prediction": "p", "counted": 0,
                    "decided": 0, "within_decided": 0, "within_provisional": 0, "prediction_status": "open", "rows": [], "note": "n"}
-        self.assertIn("Post-TorchTPU scorecard", site.scorecard_view(started))
+        self.assertIn("1 of 7 new non-Google models", site.scorecard_view(started))
 
 
 if __name__ == "__main__":
