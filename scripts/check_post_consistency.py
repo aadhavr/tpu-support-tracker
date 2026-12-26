@@ -43,10 +43,17 @@ def main():
     if "#d4621a" not in idx or "#1c5ea8" not in idx:
         errors.append("Tracker does not use blog colors (#d4621a TPU orange, #1c5ea8 Ascend blue)")
 
-    # 4. Scorecard numbers match post (1 of 7, 3 of 9, 2 of 12, Ergo Google, K3.1/Qwen4 unattributed)
-    for must in ("1 of 7", "3 of 9", "2 of 12", "Ergo", "Mistral 5", "GLM-5.4"):
+    # 4. Scorecard numbers match post (1 / 7 on index, full 3 views on embed & post)
+    for must in ("Ergo", "Mistral 5", "GLM-5.4"):
         if must not in idx:
             errors.append(f"Missing '{must}' in docs/index.html")
+        if must not in emb:
+            errors.append(f"Missing '{must}' in docs/embed.html")
+        if must not in post_txt:
+            errors.append(f"Missing '{must}' in posts/tpu-day-0/index.qmd")
+    if "1 / 7" not in idx:
+        errors.append("Missing '1 / 7' in docs/index.html")
+    for must in ("1 of 7", "3 of 9", "2 of 12"):
         if must not in emb:
             errors.append(f"Missing '{must}' in docs/embed.html")
         if must not in post_txt:

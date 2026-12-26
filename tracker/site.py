@@ -149,7 +149,7 @@ def _scorecard_stats_and_table():
 
     status_line = (
         f'{len(hits)} of {len(decided)} new non-Google models got TPU support within 2 weeks of Nvidia CUDA since Oct 20 '
-        f'({len(hits) + len(reused)} of {len(decided) + len(reused)} incl. minor updates; '
+        f'({len(hits) + len(reused)} of {len(decided) + len(reused)} incl. reused; '
         f'{len(v1_hits)} of {len(v1_dec)} since Sep).'
     )
 
@@ -168,18 +168,20 @@ def _scorecard_stats_and_table():
         else:
             auth_disp, auth_sort = '<span class="muted">-</span>', ""
 
-        sub = f"{e(lab)} &middot; {t0}"
+        sub = f"{e(lab)}, {t0}"
+        row_cls = ""
         if rel_name in ("Kimi K3.1", "Qwen4-35B-A3B"):
-            chip, st_sort = _status_chip("UPDATE", "reused"), "4"
+            chip, st_sort = _status_chip("REUSED", "reused"), "4"
         elif r["decided"] == "decided" and r["result_14d"].startswith("YES"):
             chip, st_sort = _status_chip("YES", "hit"), "1"
         elif r["decided"] == "decided":
             chip, st_sort = _status_chip("NO", "miss"), "3"
         else:
             chip, st_sort = '<span class="st st-pending"><span class="live-dot live-dot-wait"></span>PENDING</span>', "2"
+            row_cls = " class='row-pending'"
 
         tbody.append(
-            f"<tr><td data-sort='{e(rel_name.lower())}'><span class='mname'>{e(rel_name)}</span> <small>{sub}</small></td>"
+            f"<tr{row_cls}><td data-sort='{e(rel_name.lower())}'><span class='mname'>{e(rel_name)}</span> <small>{sub}</small></td>"
             f"<td class='num' data-sort='{e(cuda_iso)}'>{cuda_disp}</td>"
             f"<td class='num' data-sort='{tpu_sort}'>{tpu_disp}</td>"
             f"<td data-sort='{e(auth_sort)}'>{auth_disp}</td>"
@@ -214,8 +216,7 @@ def scorecard_view(card, embed_mode=False):
         elif card and card.get("started"):
             fwd = f' Forward test since {_d10(card["since"])}: {card["within_decided"]}/{card["decided"]}.'
         return f'<p class="status-line">{sc["status_line"]}{fwd}</p>' + sc["table_html"]
-    alt = f'<p class="note">{sc["n_hits"]} of {sc["n_decided"]} new models &middot; 3 of 9 incl. updates &middot; 2 of 12 since Sep</p>'
-    return sc["table_html"] + alt
+    return sc["table_html"]
 
 
 def baseline_table(path=None):
@@ -295,27 +296,35 @@ def recent_tpu_merges_table(releases, events):
         if ev["platform"] == "TPU" and ev["status"] == "verified" and ev.get("event_at")
     ]
     verified_tpu.sort(key=lambda ev: ev["event_at"], reverse=True)
+    max_lag_h = max((ev.get("relative_gap_h") or 0.0) for ev in verified_tpu) or 1.0
     rows = []
     for ev in verified_tpu:
         r = rel[ev["release_id"]]
-        tag = "" if r["new_arch"] else ' <span class="st st-reused">UPDATE</span>'
+        tag = "" if r["new_arch"] else ' <span class="st st-reused">REUSED</span>'
         ub_mark = "&dagger;" if ev.get("upper_bound") else ""
         lag_h = ev.get("relative_gap_h")
         if lag_h is None:
             lag_s = "-"
+            bar_pct = 0.0
         elif abs(lag_h) < 48:
             lag_s = f"+{lag_h:.1f}h" if lag_h >= 0 else f"{lag_h:.1f}h"
+            bar_pct = max(2.0, min(100.0, max(0.0, lag_h) / max_lag_h * 100.0))
         else:
             lag_s = f"+{lag_h / 24.0:.1f}d"
+            bar_pct = max(2.0, min(100.0, max(0.0, lag_h) / max_lag_h * 100.0))
         if ub_mark and lag_s != "-":
             lag_s += ub_mark
+        lag_cell = (
+            f'<span class="lag-cell"><span class="lag-bar" style="width:{bar_pct:.1f}%"></span><span class="lag-txt">{lag_s}</span></span>'
+            if lag_s != "-" else lag_s
+        )
         url = ev.get("url") or "#"
         date_link = f'<a href="{e(url)}" target="_blank" rel="noopener">{_d10(ev["event_at"])}</a>'
         auth = _norm_author(ev.get("author_label") or "unattributed")
         rows.append(
             f"<tr><td data-sort='{e(r['model'].lower())}'><span class='mname'>{e(r['model'])}</span>{tag} <small>{e(r['lab'].split(' (')[0])}</small></td>"
             f"<td class='num' data-sort='{e(ev['event_at'])}'>{date_link}</td>"
-            f"<td class='num' data-sort='{'' if lag_h is None else f'{lag_h:.2f}'}'>{lag_s}</td>"
+            f"<td class='num' data-sort='{'' if lag_h is None else f'{lag_h:.2f}'}'>{lag_cell}</td>"
             f"<td data-sort='{e(auth.lower())}'>{e(auth)}</td></tr>"
         )
     return (
@@ -406,15 +415,20 @@ a{{color:#1c5ea8;text-decoration:none}} a:hover{{text-decoration:underline}}
 .ticker{{font-size:.74rem;font-weight:700;letter-spacing:.06em;color:#ffffff;background:#111827;padding:2px 6px}}
 h1{{font-size:1.35rem;font-weight:700;margin:0;letter-spacing:-0.01em}}
 .meta{{color:#64748b;font-size:.78rem;margin:0}}
-.qstrip{{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #cbd5e1;margin:0 0 22px}}
-.qcell{{padding:12px 14px 12px 0;border-right:1px solid #e2e8f0}}
-.qcell:not(:first-child){{padding-left:14px}}
+.qstrip{{display:grid;grid-template-columns:repeat(3,1fr);background:#f8fafc;border:1px solid #e2e8f0;margin:14px 0 22px}}
+.qcell{{padding:14px 16px;border-right:1px solid #e2e8f0}}
 .qcell:last-child{{border-right:none}}
 .qk{{font-size:.70rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:600}}
-.qv{{font-size:1.45rem;font-weight:700;margin:2px 0 1px;color:#111827;line-height:1.15}}
+.qv{{font-size:1.65rem;font-weight:700;margin:3px 0 6px;color:#0f4c81;line-height:1.1;letter-spacing:-0.02em}}
+.qbar{{height:3px;background:#e2e8f0;width:100%;margin:0 0 7px;overflow:hidden}}
+.qbar-fill{{height:100%;background:#0f4c81}}
 .qs{{font-size:.75rem;color:#64748b}}
 .qs a{{color:#64748b;text-decoration:underline;text-decoration-color:#cbd5e1;text-underline-offset:2px}}
-.qs a:hover{{color:#1c5ea8;text-decoration-color:#1c5ea8}}
+.qs a:hover{{color:#0f4c81;text-decoration-color:#0f4c81}}
+tr.row-pending td:first-child{{border-left:2px solid #1c5ea8;padding-left:8px}}
+.lag-cell{{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;min-width:84px;padding:1px 4px}}
+.lag-bar{{position:absolute;right:0;top:1px;bottom:1px;background:rgba(212,98,26,0.16);z-index:0}}
+.lag-txt{{position:relative;z-index:1}}
 h2{{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#111827;margin:24px 0 8px;padding-top:10px;border-top:2px solid #111827}}
 h3{{font-size:.80rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px;color:#475569}}
 .status-line{{font-size:.82rem;color:#475569;margin:0 0 8px}}
@@ -447,6 +461,7 @@ summary{{cursor:pointer;font-size:.80rem;font-weight:700;text-transform:uppercas
 summary:hover{{color:#111827}}
 .legend{{font-size:.78rem;color:#4b5563;margin:8px 0 4px}}
 .footer{{margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:.76rem;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}}
+.footer-links{{display:flex;flex-wrap:wrap;gap:12px}}
 @media (max-width:700px){{.qstrip{{grid-template-columns:1fr}} .qcell{{padding:10px 0;border-right:none;border-bottom:1px solid #e2e8f0}} .qcell:not(:first-child){{padding-left:0}} .qcell:last-child{{border-bottom:none}} .tbl-wrap table{{min-width:560px}} body{{padding:14px 12px}} table{{font-size:.76rem}} td small{{display:block}}}}
 """
 
@@ -523,23 +538,26 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
   <div class="brand">
     <h1>Google TPU: Model Support Tracker</h1>
   </div>
-  <p class="meta"><span class="live-dot live-dot-on"></span>Live &middot; Updated {e(updated_short)}</p>
+  <p class="meta"><span class="live-dot live-dot-on"></span>Live (Updated {e(updated_short)})</p>
 </div>
 
 <div class="qstrip">
   <div class="qcell">
     <div class="qk">TPU Support (&lt; 2 Weeks)</div>
     <div class="qv">{sc['n_hits']} / {sc['n_decided']}</div>
+    <div class="qbar"><div class="qbar-fill" style="width:{(sc['n_hits']/sc['n_decided']*100) if sc['n_decided'] else 0:.1f}%"></div></div>
     <div class="qs"><a href="data/scorecard_v7.csv">New non-Google models since Oct 20</a></div>
   </div>
   <div class="qcell">
     <div class="qk">Google Share of TPU Commits</div>
     <div class="qv">60.8%+</div>
+    <div class="qbar"><div class="qbar-fill" style="width:60.8%"></div></div>
     <div class="qs"><a href="{BLOG_URL}/posts/tpu-day-0/">110+ of 181 commits since Oct 20</a></div>
   </div>
   <div class="qcell">
     <div class="qk">TPU Demand Coverage</div>
     <div class="qv">{last_cov['tpu']*100:.1f}%</div>
+    <div class="qbar"><div class="qbar-fill" style="width:{last_cov['tpu']*100:.1f}%"></div></div>
     <div class="qs"><a href="data/coverage_index.csv">Share of top-20 open-model usage (Nov 24)</a></div>
   </div>
 </div>
@@ -555,7 +573,7 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
 
 <details>
   <summary>Pre-TorchTPU Baseline (Apr 2025 to Sep 2026): {f_tpu}d TPU lag vs. {f_asc}d Huawei Ascend</summary>
-  <p class="note">13 new models before TorchTPU (frozen Nov 5). Median wait behind Nvidia CUDA: {f_tpu} days on TPU (n = 10; 9 of 10 written by Google), {f_asc} days on Huawei Ascend (n = 12).</p>
+  <p class="note">13 new models before TorchTPU (frozen Nov 5; Mistral Large 3 has no TPU or Ascend port). Median wait behind Nvidia CUDA: {f_tpu} days on TPU (n = 10; 9 of 10 written by Google), {f_asc} days on Huawei Ascend (n = 12).</p>
   {base_chart}
 </details>
 
@@ -566,20 +584,20 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
   <h3>Trend</h3>
   <p class="note">Baseline TPU lag has no robust downward trend (Spearman rho = -0.588, 90% CI [-0.868, -0.113], n = 10 frozen; -0.224, 90% CI [-0.796, 0.434] with upper bounds).</p>
   <h3>Backtest</h3>
-  <p class="note">In-sample check over 13 baseline releases ({n_pending_cands} unreviewed candidates in queue).</p>
+  <p class="note">In-sample check over 13 baseline releases.</p>
   {rel_tbl}
 </details>
 
 <div class="footer">
-  <div>
-    <a href="data/scorecard_v7.csv">scorecard_v7.csv</a> &middot;
-    <a href="data/events.csv">events.csv</a> &middot;
-    <a href="data/releases.csv">releases.csv</a> &middot;
-    <a href="data/coverage_index.csv">coverage_index.csv</a> &middot;
-    <a href="data/summary.json">summary.json</a> &middot;
+  <div class="footer-links">
+    <a href="data/scorecard_v7.csv">scorecard_v7.csv</a>
+    <a href="data/events.csv">events.csv</a>
+    <a href="data/releases.csv">releases.csv</a>
+    <a href="data/coverage_index.csv">coverage_index.csv</a>
+    <a href="data/summary.json">summary.json</a>
     <a href="data/snapshots/">snapshots</a>
   </div>
-  <div><a href="{BLOG_URL}/posts/tpu-day-0/">Post</a> &middot; <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a> &middot; <a href="{BLOG_URL}">aadhavrajesh.com</a></div>
+  <div class="footer-links"><a href="{BLOG_URL}/posts/tpu-day-0/">Post</a><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a><a href="{BLOG_URL}">aadhavrajesh.com</a></div>
 </div>
 {SORT_JS}
 </body></html>"""
