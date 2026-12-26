@@ -47,7 +47,7 @@
   "exclude_labs": [
    "Google"
   ],
-  "PUBLISH_DATE": null,
+  "PUBLISH_DATE": "2026-12-26T08:23:00Z",
   "_PUBLISH_DATE_note": "Set to an ISO UTC time (e.g. 2026-12-01T00:00:00Z) on publication; the forward test counts releases with T0 on or after it. null = not started."
  },
  "first_run_lookback_days": 2,

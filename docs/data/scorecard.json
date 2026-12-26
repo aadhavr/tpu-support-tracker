@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-26T07:32:06Z",
- "since": null,
- "started": false,
+ "as_of": "2026-12-26T08:23:47Z",
+ "since": "2026-12-26T08:23:00Z",
+ "started": true,
  "window_days": 14,
  "prediction": "of the next five, at most two within 14 days",
  "counted": 0,
  "decided": 0,
  "within_decided": 0,
  "within_provisional": 0,
- "prediction_status": "not_started",
+ "prediction_status": "open",
  "rows": [],
- "note": "Forward test starts on publication (PUBLISH_DATE in config.json is not set)."
+ "note": "Decided = CUDA and TPU cells reviewer-verified (or TPU still absent after the window). * = pre-checked candidate awaiting a reviewer label; not counted."
 }

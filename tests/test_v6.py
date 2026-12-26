@@ -12,12 +12,13 @@ NOW = datetime(2026, 11, 28, tzinfo=timezone.utc)
 
 
 class ForwardTest(unittest.TestCase):
-    def test_config_ships_unset(self):
+    def test_config_ships_set(self):
         self.assertIn("PUBLISH_DATE", CFG["scorecard"])
-        self.assertIsNone(CFG["scorecard"]["PUBLISH_DATE"])
+        self.assertEqual(CFG["scorecard"]["PUBLISH_DATE"], "2026-12-26T08:23:00Z")
 
     def test_not_started_counts_nothing(self):
-        card = build_scorecard(store.load("releases"), store.load("events"), CFG, NOW)
+        cfg = json.loads(json.dumps(CFG)); cfg["scorecard"]["PUBLISH_DATE"] = None
+        card = build_scorecard(store.load("releases"), store.load("events"), cfg, NOW)
         self.assertFalse(card["started"])
         self.assertEqual((card["counted"], card["decided"], card["rows"]), (0, 0, []))
         self.assertEqual(card["prediction_status"], "not_started")
