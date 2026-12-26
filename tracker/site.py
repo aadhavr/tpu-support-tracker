@@ -532,6 +532,7 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
     index = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TPU Support Tracker | aadhavrajesh.com</title>
+<link href="{BLOG_URL}/profile.jpg" rel="icon" type="image/jpeg">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>{CSS}</style></head><body>
 <div class="topbar">
@@ -605,6 +606,7 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
     embed = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TPU Support Scorecard</title>
+<link href="{BLOG_URL}/profile.jpg" rel="icon" type="image/jpeg">
 <style>{CSS}
 body{{background:transparent;max-width:none;padding:4px 2px;margin:0}}
 table{{font-size:.82rem}} th,td{{padding:5px 6px}}
