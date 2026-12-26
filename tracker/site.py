@@ -116,6 +116,24 @@ def _short_date(iso):
     return dt.strftime("%b %d")
 
 
+def _norm_author(auth):
+    if not auth:
+        return ""
+    a = auth.strip()
+    lo = a.lower()
+    if "primatrix" in lo:
+        return "Google + Primatrix"
+    if "google" in lo:
+        return "Google"
+    if "carnegie mellon" in lo or lo == "cmu":
+        return "CMU"
+    if "launch model" in lo:
+        return "Unattributed (launch model)"
+    if lo in ("unknown", "unattributed"):
+        return "Unattributed"
+    return a[0].upper() + a[1:]
+
+
 def _scorecard_stats_and_table():
     rows = _load_v7_scorecard_rows()
     post_new = [r for r in rows if r["in_view4_T0_ge_1020"] == "yes"]
@@ -138,35 +156,27 @@ def _scorecard_stats_and_table():
     display_rows = list(reversed(post_new + glm54)) + reused
     tbody = []
     for r in display_rows:
-        rel_name = r["release"]
+        rel_name = "Mistral 5" if r["release"].startswith("Mistral 5") else r["release"]
         lab = r["lab"].split(" (")[0]
         t0 = _short_date(r["T0_utc"])
         cuda_iso = r["cuda_main_utc"][:10] if r.get("cuda_main_utc") and r["cuda_main_utc"][0].isdigit() else ""
         cuda_disp = _short_date(r["cuda_main_utc"])
         tpu_disp, tpu_sort = _format_tpu_cell(r)
-        auth = r.get("tpu_author_label") or ""
-        if "Google" in auth:
-            auth_disp, auth_sort = "Google", "google"
-        elif "Carnegie Mellon" in auth:
-            auth_disp, auth_sort = "CMU", "cmu"
-        elif auth:
-            auth_disp, auth_sort = e(auth.capitalize()), auth.lower()
+        norm_a = _norm_author(r.get("tpu_author_label") or "")
+        if norm_a:
+            auth_disp, auth_sort = e(norm_a), norm_a.lower()
         else:
             auth_disp, auth_sort = '<span class="muted">-</span>', ""
 
+        sub = f"{e(lab)} &middot; {t0}"
         if rel_name in ("Kimi K3.1", "Qwen4-35B-A3B"):
             chip, st_sort = _status_chip("UPDATE", "reused"), "4"
-            sub = f"{e(lab)} &middot; {t0}"
         elif r["decided"] == "decided" and r["result_14d"].startswith("YES"):
             chip, st_sort = _status_chip("YES", "hit"), "1"
-            sub = f"{e(lab)} &middot; {t0}"
         elif r["decided"] == "decided":
             chip, st_sort = _status_chip("NO", "miss"), "3"
-            sub = f"{e(lab)} &middot; {t0}"
         else:
-            chip, st_sort = _status_chip("PENDING", "pending"), "2"
-            win = _short_date(r["window_14d_ends_utc"]) if r["window_14d_ends_utc"] else ""
-            sub = f"{e(lab)} &middot; {t0}" + (f" &middot; closes {win}" if win else " &middot; CUDA open")
+            chip, st_sort = '<span class="st st-pending"><span class="live-dot live-dot-wait"></span>PENDING</span>', "2"
 
         tbody.append(
             f"<tr><td data-sort='{e(rel_name.lower())}'><span class='mname'>{e(rel_name)}</span> <small>{sub}</small></td>"
@@ -177,14 +187,14 @@ def _scorecard_stats_and_table():
         )
 
     table_html = (
-        '<table class="sortable"><thead><tr>'
+        '<div class="tbl-wrap"><table class="sortable"><thead><tr>'
         '<th data-type="str">Model</th>'
         '<th class="num" data-type="str">Nvidia CUDA</th>'
         '<th class="num" data-type="num">Google TPU</th>'
         '<th data-type="str">Ported by</th>'
         '<th class="num" data-type="num">&lt; 2 weeks</th>'
         '</tr></thead><tbody>'
-        + "".join(tbody) + "</tbody></table>"
+        + "".join(tbody) + "</tbody></table></div>"
     )
     return {
         "n_hits": len(hits),
@@ -197,12 +207,15 @@ def _scorecard_stats_and_table():
 
 def scorecard_view(card, embed_mode=False):
     sc = _scorecard_stats_and_table()
-    fwd = ""
-    if card and not card.get("started", True):
-        fwd = ' <span class="muted">Live forward test starts at publication.</span>'
-    elif card and card.get("started"):
-        fwd = f' Forward test since {_d10(card["since"])}: {card["within_decided"]}/{card["decided"]}.'
-    return f'<p class="status-line">{sc["status_line"]}{fwd}</p>' + sc["table_html"]
+    if embed_mode:
+        fwd = ""
+        if card and not card.get("started", True):
+            fwd = ' <span class="muted">Live forward test starts at publication.</span>'
+        elif card and card.get("started"):
+            fwd = f' Forward test since {_d10(card["since"])}: {card["within_decided"]}/{card["decided"]}.'
+        return f'<p class="status-line">{sc["status_line"]}{fwd}</p>' + sc["table_html"]
+    alt = f'<p class="note">{sc["n_hits"]} of {sc["n_decided"]} new models &middot; 3 of 9 incl. updates &middot; 2 of 12 since Sep</p>'
+    return sc["table_html"] + alt
 
 
 def baseline_table(path=None):
@@ -244,17 +257,19 @@ def plotly_coverage_div(cov):
         {"type": "scatter", "mode": "lines", "x": [x[0] for x in post_tpu], "y": [x[2] for x in post_tpu],
          "line": {"width": 0}, "fill": "tonexty", "fillcolor": "rgba(212,98,26,0.14)",
          "hoverinfo": "skip", "name": "TPU missing-model bounds", "legendgroup": "bounds"},
-        {"type": "scatter", "mode": "lines", "x": asc_x, "y": asc_y, "name": "Huawei Ascend",
-         "line": {"color": COL["Ascend"], "width": 2.4}, "hovertemplate": "%{y:.1f}%<extra>Ascend</extra>", "connectgaps": False},
-        {"type": "scatter", "mode": "lines", "x": tpu_x, "y": tpu_y, "name": "Google TPU",
-         "line": {"color": COL["TPU"], "width": 3.0}, "hovertemplate": "%{y:.1f}%<extra>TPU</extra>", "connectgaps": False},
+        {"type": "scatter", "mode": "lines+markers", "x": asc_x, "y": asc_y, "name": "Huawei Ascend",
+         "line": {"color": COL["Ascend"], "width": 2.4}, "marker": {"size": 4.5, "color": COL["Ascend"]},
+         "hovertemplate": "%{y:.1f}%<extra>Ascend</extra>", "connectgaps": False},
+        {"type": "scatter", "mode": "lines+markers", "x": tpu_x, "y": tpu_y, "name": "Google TPU",
+         "line": {"color": COL["TPU"], "width": 3.0}, "marker": {"size": 4.5, "color": COL["TPU"]},
+         "hovertemplate": "%{y:.1f}%<extra>TPU</extra>", "connectgaps": False},
     ]
     layout = {
         "font": {"family": FONT, "size": 12.5, "color": "#111827"},
         "paper_bgcolor": "rgba(0,0,0,0)", "plot_bgcolor": "rgba(0,0,0,0)",
-        "margin": {"l": 50, "r": 36, "t": 14, "b": 74},
+        "margin": {"l": 50, "r": 24, "t": 14, "b": 74},
         "hovermode": "x unified",
-        "xaxis": {"showgrid": False, "tickformat": "%b '%y", "hoverformat": "Week ending %b %d, %Y", "range": ["2025-09-25", "2027-02-05"]},
+        "xaxis": {"showgrid": False, "tickformat": "%b '%y", "hoverformat": "Week ending %b %d, %Y", "range": ["2025-09-25", "2026-12-28"]},
         "yaxis": {"title": {"text": "Top-20 open-model token share", "font": {"size": 11.5}}, "range": [0, 110], "ticksuffix": "%", "gridcolor": "#e2e8f0"},
         "legend": {"orientation": "h", "y": -0.18, "x": 0, "font": {"size": 11.5}},
         "shapes": [{"type": "line", "xref": "x", "yref": "paper", "x0": "2026-10-20", "x1": "2026-10-20", "y0": 0, "y1": 1, "line": {"color": "#64748b", "width": 1.3, "dash": "dash"}}],
@@ -262,15 +277,14 @@ def plotly_coverage_div(cov):
             {"x": "2026-10-16", "y": 58, "xref": "x", "yref": "y", "text": "TorchTPU<br>Oct 20", "showarrow": False, "xanchor": "right", "font": {"size": 11, "color": "#4b5563"}},
             {"x": "2026-07-15", "y": 48, "xref": "x", "yref": "y", "text": "<i>13-week gap</i>", "showarrow": False, "font": {"size": 11, "color": "#94a3b8"}},
             {"x": "2026-11-11", "y": 25.3, "ax": -52, "ay": 26, "text": "Nov 11: 25.3%", "showarrow": True, "arrowhead": 2, "arrowcolor": COL["TPU"], "font": {"size": 11, "color": COL["TPU"]}},
-            {"x": "2026-11-21", "y": 87.0, "ax": 52, "ay": -34, "text": "DeepSeek V4.1<br>87.0%", "showarrow": True, "arrowhead": 2, "arrowcolor": COL["TPU"], "font": {"size": 10.5, "color": COL["TPU"]}, "bgcolor": "rgba(255,255,255,0.85)"},
-            {"x": "2026-11-24", "y": 77.3, "ax": 58, "ay": 26, "text": "Both 77.3%<br>(Hy4-flash)", "showarrow": True, "arrowhead": 2, "arrowcolor": "#111827", "font": {"size": 10.5, "color": "#111827"}, "bgcolor": "rgba(255,255,255,0.85)"},
+            {"x": "2026-11-21", "y": 87.0, "ax": -70, "ay": 12, "text": "DeepSeek V4.1<br>87.0%", "showarrow": True, "arrowhead": 2, "arrowcolor": COL["TPU"], "font": {"size": 10.5, "color": COL["TPU"]}, "bgcolor": "rgba(255,255,255,0.85)"},
+            {"x": "2026-11-24", "y": 77.3, "ax": -8, "ay": 36, "text": "Both 77.3%<br>(Hy4-flash)", "showarrow": True, "arrowhead": 2, "arrowcolor": "#111827", "font": {"size": 10.5, "color": "#111827"}, "bgcolor": "rgba(255,255,255,0.85)"},
         ],
     }
     return (
         '<div id="cov-chart" style="width:100%;height:380px"></div>'
         f'<script>Plotly.newPlot("cov-chart",{json.dumps(data)},{json.dumps(layout)},{{responsive:true,displayModeBar:false}});</script>'
-        '<p class="note">Nov 24: Google TPU 77.3% (range 70.2% to 79.4%), Huawei Ascend 77.3% of OpenRouter top-20 usage. May to Aug data gap left blank. '
-        '<a href="data/coverage_index.csv">CSV</a></p>'
+        '<p class="note">OpenRouter top-20 open-weight models (tokens, not dollars). From Aug 22 the archive keeps only the overall top 20; the shaded band bounds missing models.</p>'
     )
 
 
@@ -285,6 +299,7 @@ def recent_tpu_merges_table(releases, events):
     for ev in verified_tpu:
         r = rel[ev["release_id"]]
         tag = "" if r["new_arch"] else ' <span class="st st-reused">UPDATE</span>'
+        ub_mark = "&dagger;" if ev.get("upper_bound") else ""
         lag_h = ev.get("relative_gap_h")
         if lag_h is None:
             lag_s = "-"
@@ -292,9 +307,11 @@ def recent_tpu_merges_table(releases, events):
             lag_s = f"+{lag_h:.1f}h" if lag_h >= 0 else f"{lag_h:.1f}h"
         else:
             lag_s = f"+{lag_h / 24.0:.1f}d"
+        if ub_mark and lag_s != "-":
+            lag_s += ub_mark
         url = ev.get("url") or "#"
         date_link = f'<a href="{e(url)}" target="_blank" rel="noopener">{_d10(ev["event_at"])}</a>'
-        auth = ev.get("author_label") or "unattributed"
+        auth = _norm_author(ev.get("author_label") or "unattributed")
         rows.append(
             f"<tr><td data-sort='{e(r['model'].lower())}'><span class='mname'>{e(r['model'])}</span>{tag} <small>{e(r['lab'].split(' (')[0])}</small></td>"
             f"<td class='num' data-sort='{e(ev['event_at'])}'>{date_link}</td>"
@@ -302,12 +319,13 @@ def recent_tpu_merges_table(releases, events):
             f"<td data-sort='{e(auth.lower())}'>{e(auth)}</td></tr>"
         )
     return (
-        '<table class="sortable"><thead><tr>'
+        '<div class="tbl-wrap"><table class="sortable"><thead><tr>'
         '<th data-type="str">Model</th>'
         '<th class="num" data-type="str">TPU date</th>'
         '<th class="num" data-type="num">Lag vs. Nvidia</th>'
         '<th data-type="str">Ported by</th>'
-        '</tr></thead><tbody>' + "".join(rows) + '</tbody></table>'
+        '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
+        '<p class="note">&dagger; Upper bound on first TPU support.</p>'
     )
 
 
@@ -315,7 +333,8 @@ def chart_relative_baseline(releases, events, width=720):
     rows = []
     for r in sorted((r for r in releases if r["new_arch"] and r["release_id"].startswith("R")), key=lambda r: r["t0_utc"]):
         pts = [ev for ev in events if ev["release_id"] == r["release_id"] and ev["platform"] in ("TPU", "Ascend")
-               and ev["status"] == "verified" and ev.get("relative_gap_h") is not None]
+               and ev["status"] == "verified" and ev.get("relative_gap_h") is not None
+               and (ev.get("event_at") or "") <= "2026-11-05T23:59:59Z"]
         if pts:
             rows.append((r, pts))
     if not rows:
@@ -369,11 +388,11 @@ def reliability(rel):
             f"<td class='num' data-sort='{q['load_median']}'>{q['load_median']:g} / {q['load_max']}</td></tr>"
         )
     return (
-        '<table class="sortable"><thead><tr>'
+        '<div class="tbl-wrap"><table class="sortable"><thead><tr>'
         '<th data-type="str">Platform</th><th class="num" data-type="num">Exact PR</th>'
         '<th class="num" data-type="num">Later</th><th class="num" data-type="num">Missed</th>'
         '<th class="num" data-type="num">Precision</th><th class="num" data-type="num">Med / max load</th>'
-        '</tr></thead><tbody>' + rows + '</tbody></table>'
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>'
     )
 
 
@@ -387,16 +406,19 @@ a{{color:#1c5ea8;text-decoration:none}} a:hover{{text-decoration:underline}}
 .ticker{{font-size:.74rem;font-weight:700;letter-spacing:.06em;color:#ffffff;background:#111827;padding:2px 6px}}
 h1{{font-size:1.35rem;font-weight:700;margin:0;letter-spacing:-0.01em}}
 .meta{{color:#64748b;font-size:.78rem;margin:0}}
-.qstrip{{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #cbd5e1;margin:0 0 22px}}
+.qstrip{{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #cbd5e1;margin:0 0 22px}}
 .qcell{{padding:12px 14px 12px 0;border-right:1px solid #e2e8f0}}
 .qcell:not(:first-child){{padding-left:14px}}
 .qcell:last-child{{border-right:none}}
 .qk{{font-size:.70rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:600}}
 .qv{{font-size:1.45rem;font-weight:700;margin:2px 0 1px;color:#111827;line-height:1.15}}
 .qs{{font-size:.75rem;color:#64748b}}
+.qs a{{color:#64748b;text-decoration:underline;text-decoration-color:#cbd5e1;text-underline-offset:2px}}
+.qs a:hover{{color:#1c5ea8;text-decoration-color:#1c5ea8}}
 h2{{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#111827;margin:24px 0 8px;padding-top:10px;border-top:2px solid #111827}}
 h3{{font-size:.80rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px;color:#475569}}
 .status-line{{font-size:.82rem;color:#475569;margin:0 0 8px}}
+.tbl-wrap{{overflow-x:auto;-webkit-overflow-scrolling:touch}}
 table{{border-collapse:collapse;width:100%;font-size:.83rem;margin:4px 0 8px}}
 th{{font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;border-bottom:1px solid #111827;padding:5px 8px 5px 0;text-align:left}}
 table.sortable th{{cursor:pointer;user-select:none;white-space:nowrap}}
@@ -416,12 +438,16 @@ small{{color:#64748b;font-size:.75rem}} .note{{font-size:.78rem;color:#64748b;ma
 .st-miss{{color:#64748b}}
 .st-pending{{color:#1c5ea8}}
 .st-reused{{color:#94a3b8;font-weight:600}}
+.live-dot{{display:inline-block;width:6px;height:6px;border-radius:50%;vertical-align:middle;margin-right:5px;animation:pulse 2s ease-in-out infinite}}
+.live-dot-on{{background:#16a34a}}
+.live-dot-wait{{background:#1c5ea8}}
+@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.22}}}}
 details{{border-top:1px solid #cbd5e1;padding:10px 0;margin:14px 0 0}}
 summary{{cursor:pointer;font-size:.80rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#334155}}
 summary:hover{{color:#111827}}
 .legend{{font-size:.78rem;color:#4b5563;margin:8px 0 4px}}
 .footer{{margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:.76rem;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}}
-@media (max-width:700px){{.qstrip{{grid-template-columns:repeat(2,1fr)}} .qcell{{padding:10px 8px;border-bottom:1px solid #e2e8f0}} .qcell:nth-child(even){{border-right:none}} body{{padding:14px 12px}} table{{font-size:.76rem}} td small{{display:block}}}}
+@media (max-width:700px){{.qstrip{{grid-template-columns:1fr}} .qcell{{padding:10px 0;border-right:none;border-bottom:1px solid #e2e8f0}} .qcell:not(:first-child){{padding-left:0}} .qcell:last-child{{border-bottom:none}} .tbl-wrap table{{min-width:560px}} body{{padding:14px 12px}} table{{font-size:.76rem}} td small{{display:block}}}}
 """
 
 
@@ -482,7 +508,7 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
     f_tpu = frozen["tpu_minus_cuda"]["median_days"]
     f_asc = frozen["ascend_minus_cuda"]["median_days"]
 
-    updated = _d10(summary["last_updated"])
+    updated_short = datetime.strptime(_d10(summary["last_updated"]), "%Y-%m-%d").strftime("%b %d, %Y")
     cov_div = plotly_coverage_div(coverage)
     merges_tbl = recent_tpu_merges_table(releases, events)
     base_chart = chart_relative_baseline(releases, events)
@@ -495,32 +521,26 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
 <style>{CSS}</style></head><body>
 <div class="topbar">
   <div class="brand">
-    <span class="ticker">TPU-DAY0</span>
-    <h1>Google TPU: AI Model Support Tracker</h1>
+    <h1>Google TPU: Model Support Tracker</h1>
   </div>
-  <p class="meta">Updated {e(updated)} &middot; <a href="{BLOG_URL}/posts/tpu-day-0/">Post</a> &middot; <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="meta"><span class="live-dot live-dot-on"></span>Live &middot; Updated {e(updated_short)}</p>
 </div>
 
 <div class="qstrip">
   <div class="qcell">
     <div class="qk">TPU Support (&lt; 2 Weeks)</div>
-    <div class="qv" style="color:{COL['TPU']}">{sc['n_hits']} / {sc['n_decided']}</div>
-    <div class="qs">New non-Google models (only Ergo, by Google)</div>
+    <div class="qv">{sc['n_hits']} / {sc['n_decided']}</div>
+    <div class="qs"><a href="data/scorecard_v7.csv">New non-Google models since Oct 20</a></div>
+  </div>
+  <div class="qcell">
+    <div class="qk">Google Share of TPU Commits</div>
+    <div class="qv">60.8%+</div>
+    <div class="qs"><a href="{BLOG_URL}/posts/tpu-day-0/">110+ of 181 commits since Oct 20</a></div>
   </div>
   <div class="qcell">
     <div class="qk">TPU Demand Coverage</div>
-    <div class="qv" style="color:{COL['TPU']}">{last_cov['tpu']*100:.1f}%</div>
-    <div class="qs">Share of top-20 open-model usage (Nov 24)</div>
-  </div>
-  <div class="qcell">
-    <div class="qk">Huawei Ascend Coverage</div>
-    <div class="qv" style="color:{COL['Ascend']}">{last_cov['ascend']*100:.1f}%</div>
-    <div class="qs">Share of top-20 open-model usage (Nov 24)</div>
-  </div>
-  <div class="qcell">
-    <div class="qk">In 2-Week Window</div>
-    <div class="qv">{sc['n_pending']}</div>
-    <div class="qs">Mistral 5 (closes Jan 1), GLM-5.4</div>
+    <div class="qv">{last_cov['tpu']*100:.1f}%</div>
+    <div class="qs"><a href="data/coverage_index.csv">Share of top-20 open-model usage (Nov 24)</a></div>
   </div>
 </div>
 
@@ -542,7 +562,7 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
 <details>
   <summary>Method &amp; Backtest</summary>
   <h3>Definitions</h3>
-  <p class="note">Release date = when weights go public on Hugging Face. Support date = first official merge into vLLM or SGLang <code>main</code> (Docker images, vendor forks, and open PRs excluded). Lag = days behind Nvidia CUDA. AMD excluded due to shared CUDA code.</p>
+  <p class="note">Release date = when weights go public on Hugging Face. Support date = first merge to <code>main</code> (or first tagged release) in an upstream serving repo: vLLM, SGLang, tpu-inference, sglang-jax, vllm-torchtpu, sglang-torchtpu, or vllm-ascend. Docker images, vendor forks, and open PRs excluded. Lag = days behind Nvidia CUDA. AMD excluded due to shared CUDA code.</p>
   <h3>Trend</h3>
   <p class="note">Baseline TPU lag has no robust downward trend (Spearman rho = -0.588, 90% CI [-0.868, -0.113], n = 10 frozen; -0.224, 90% CI [-0.796, 0.434] with upper bounds).</p>
   <h3>Backtest</h3>
@@ -559,7 +579,7 @@ def build(releases, events, summary, now=None, scorecard=None, coverage=None):
     <a href="data/summary.json">summary.json</a> &middot;
     <a href="data/snapshots/">snapshots</a>
   </div>
-  <div><a href="{BLOG_URL}">aadhavrajesh.com</a></div>
+  <div><a href="{BLOG_URL}/posts/tpu-day-0/">Post</a> &middot; <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a> &middot; <a href="{BLOG_URL}">aadhavrajesh.com</a></div>
 </div>
 {SORT_JS}
 </body></html>"""

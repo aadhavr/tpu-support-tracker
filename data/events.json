@@ -455,7 +455,7 @@
   "dating_basis": "frozen 2026-11-05 (T0 + frozen gap; dating rule applied upstream)",
   "gap_h": 2681.4,
   "relative_gap_h": 3183.4,
-  "upper_bound": false,
+  "upper_bound": true,
   "issue": null,
   "candidates": [],
   "kinds": {
@@ -486,7 +486,7 @@
     "authors": []
    }
   },
-  "author_label": "unknown",
+  "author_label": "unattributed",
   "authors": [],
   "author_context": [],
   "author_source": "nov4/semi_test/tpu_authorship.csv (analysis A, 2026-11-06; evidence rules: email domain, public org, stated employer)",
@@ -840,7 +840,7 @@
   "dating_basis": "frozen 2026-11-05 (T0 + frozen gap; dating rule applied upstream)",
   "gap_h": 3387.6,
   "relative_gap_h": 3391.2,
-  "upper_bound": false,
+  "upper_bound": true,
   "issue": null,
   "candidates": [],
   "kinds": {
@@ -2533,7 +2533,7 @@
   "release_id": "T008",
   "platform": "TPU",
   "status": "verified",
-  "url": "https://github.com/sgl-project/sglang-torchtpu",
+  "url": "https://github.com/sgl-project/sglang-torchtpu/commit/9a6eef1c",
   "repo": "sgl-project/sglang-torchtpu",
   "event_at": "2026-10-20T17:47:08Z",
   "dating_basis": "hand check v5 (main merge)",
