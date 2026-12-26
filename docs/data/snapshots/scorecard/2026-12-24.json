@@ -1,0 +1,14 @@
+{
+ "as_of": "2026-12-24T04:22:44Z",
+ "since": null,
+ "started": false,
+ "window_days": 14,
+ "prediction": "of the next five, at most two within 14 days",
+ "counted": 0,
+ "decided": 0,
+ "within_decided": 0,
+ "within_provisional": 0,
+ "prediction_status": "not_started",
+ "rows": [],
+ "note": "Forward test starts on publication (PUBLISH_DATE in config.json is not set)."
+}
